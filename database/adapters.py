@@ -96,6 +96,10 @@ class PostgreSQLAdapter(DatabaseAdapter):
         try:
             from sqlalchemy import text
             result = self._conn.execute(text(query), params or {})
+            if not result.returns_rows:
+                # DDL/DML: SQLAlchemy 2.x autobegins a transaction, so commit explicitly
+                self._conn.commit()
+                return []
             columns = result.keys()
             return [dict(zip(columns, row)) for row in result.fetchall()]
         except Exception as e:
@@ -174,6 +178,10 @@ class MySQLAdapter(DatabaseAdapter):
         try:
             from sqlalchemy import text
             result = self._conn.execute(text(query), params or {})
+            if not result.returns_rows:
+                # DDL/DML: SQLAlchemy 2.x autobegins a transaction, so commit explicitly
+                self._conn.commit()
+                return []
             columns = result.keys()
             return [dict(zip(columns, row)) for row in result.fetchall()]
         except Exception as e:
@@ -243,6 +251,10 @@ class SQLiteAdapter(DatabaseAdapter):
         try:
             from sqlalchemy import text
             result = self._conn.execute(text(query), params or {})
+            if not result.returns_rows:
+                # DDL/DML: SQLAlchemy 2.x autobegins a transaction, so commit explicitly
+                self._conn.commit()
+                return []
             columns = result.keys()
             return [dict(zip(columns, row)) for row in result.fetchall()]
         except Exception as e:

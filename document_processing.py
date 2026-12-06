@@ -11,7 +11,7 @@ from typing import Dict, Any, List, Optional
 from pathlib import Path
 import pandas as pd
 import json
-from datetime import datetime
+from datetime import UTC, datetime
 
 # Document processing libraries
 try:
@@ -158,7 +158,7 @@ class AdvancedDocumentProcessor:
             # For now, return a template structure
             extracted_data = {
                 "document_type": document_type,
-                "extraction_timestamp": datetime.utcnow().isoformat(),
+                "extraction_timestamp": datetime.now(UTC).replace(tzinfo=None).isoformat(),
                 "fields": {key: None for key in extraction_schema.keys()},
                 "raw_text_length": len(full_text),
                 "extraction_schema": extraction_schema
@@ -185,7 +185,7 @@ class AdvancedDocumentProcessor:
         """
         result = {
             "document_path": document_path,
-            "processing_timestamp": datetime.utcnow().isoformat(),
+            "processing_timestamp": datetime.now(UTC).replace(tzinfo=None).isoformat(),
             "text": "",
             "tables": [],
             "structured_data": {},

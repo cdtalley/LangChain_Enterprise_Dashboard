@@ -12,7 +12,7 @@ Demonstrates MLOps skills in:
 import pandas as pd
 import numpy as np
 from typing import Dict, Any, List, Optional, Tuple
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 from dataclasses import dataclass, asdict
 from enum import Enum
 import logging
@@ -49,7 +49,7 @@ class FeatureDefinition:
     
     def __post_init__(self):
         if self.created_at is None:
-            self.created_at = datetime.utcnow()
+            self.created_at = datetime.now(UTC).replace(tzinfo=None)
     
     def to_dict(self) -> Dict[str, Any]:
         data = asdict(self)
@@ -67,7 +67,7 @@ class FeatureSet(Base):
     version = Column(String, index=True)
     description = Column(Text)
     features = Column(JSON)  # List of feature definitions
-    created_at = Column(DateTime, default=datetime.utcnow)
+    created_at = Column(DateTime, default=lambda: datetime.now(UTC).replace(tzinfo=None))
     is_active = Column(Boolean, default=True)
 
 
@@ -80,7 +80,7 @@ class FeatureValue(Base):
     entity_id = Column(String, index=True)  # e.g., user_id, product_id
     feature_name = Column(String, index=True)
     feature_value = Column(JSON)  # Can store any type
-    timestamp = Column(DateTime, default=datetime.utcnow, index=True)
+    timestamp = Column(DateTime, default=lambda: datetime.now(UTC).replace(tzinfo=None), index=True)
     ttl_days = Column(Integer, default=30)  # Time to live
 
 
@@ -182,7 +182,7 @@ class FeatureStore:
                 FeatureValue.entity_id == entity_id,
                 FeatureValue.feature_set_name == feature_set_name,
                 FeatureValue.feature_name.in_(feature_names),
-                FeatureValue.timestamp >= datetime.utcnow() - timedelta(days=30)
+                FeatureValue.timestamp >= datetime.now(UTC).replace(tzinfo=None) - timedelta(days=30)
             ).all()
             
             features = {fv.feature_name: fv.feature_value for fv in feature_values}

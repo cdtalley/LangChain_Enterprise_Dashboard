@@ -9,7 +9,7 @@ import asyncio
 import time
 import json
 import logging
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 import hashlib
 import redis
 from sqlalchemy import create_engine, Column, Integer, String, DateTime, Text, Float
@@ -36,7 +36,7 @@ class QueryLog(Base):
     __tablename__ = "query_logs"
     
     id = Column(Integer, primary_key=True, index=True)
-    timestamp = Column(DateTime, default=datetime.utcnow)
+    timestamp = Column(DateTime, default=lambda: datetime.now(UTC).replace(tzinfo=None))
     user_id = Column(String, index=True)
     query_type = Column(String)
     query_text = Column(Text)
@@ -48,7 +48,7 @@ class SystemMetrics(Base):
     __tablename__ = "system_metrics"
     
     id = Column(Integer, primary_key=True, index=True)
-    timestamp = Column(DateTime, default=datetime.utcnow)
+    timestamp = Column(DateTime, default=lambda: datetime.now(UTC).replace(tzinfo=None))
     metric_name = Column(String)
     metric_value = Column(Float)
     metadata = Column(Text)
@@ -318,7 +318,7 @@ async def get_metrics(current_user: dict = Depends(get_current_user)):
             "cache_size": len(monitor.query_cache),
             "hit_rate": monitor.metrics["cache_hits"] / max(monitor.metrics["cache_hits"] + monitor.metrics["cache_misses"], 1)
         },
-        "timestamp": datetime.utcnow().isoformat()
+        "timestamp": datetime.now(UTC).replace(tzinfo=None).isoformat()
     }
 
 @app.get("/api/v1/agents")
@@ -425,7 +425,7 @@ async def get_dashboard_data(current_user: dict = Depends(get_current_user)):
     try:
         # Query logs from database
         recent_queries = db.query(QueryLog).filter(
-            QueryLog.timestamp >= datetime.utcnow() - timedelta(hours=24)
+            QueryLog.timestamp >= datetime.now(UTC).replace(tzinfo=None) - timedelta(hours=24)
         ).all()
         
         # Create analytics data

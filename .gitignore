@@ -43,3 +43,21 @@ venv/
 venv312/
 env/
 ENV/
+
+# Secrets and local env
+.env.*
+*.key
+# Python
+.venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+# Local data dumps
+*.dump
+*.sql.gz
+*.sqlite
+*.sqlite3

@@ -6,7 +6,7 @@ import pickle
 import hashlib
 import shutil
 from typing import Dict, Any, List, Optional, Tuple
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from dataclasses import dataclass, asdict
 from enum import Enum
@@ -85,8 +85,8 @@ class ModelRegistry(Base):
     stage = Column(String, index=True)
     description = Column(Text)
     author = Column(String)
-    created_at = Column(DateTime, default=datetime.utcnow)
-    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+    created_at = Column(DateTime, default=lambda: datetime.now(UTC).replace(tzinfo=None))
+    updated_at = Column(DateTime, default=lambda: datetime.now(UTC).replace(tzinfo=None), onupdate=lambda: datetime.now(UTC).replace(tzinfo=None))
     performance_metrics = Column(JSON)
     hyperparameters = Column(JSON)
     training_data_hash = Column(String)
@@ -159,8 +159,8 @@ class ModelRegistryManager:
                 stage=stage.value,
                 description=description,
                 author=author,
-                created_at=datetime.utcnow(),
-                updated_at=datetime.utcnow(),
+                created_at=datetime.now(UTC).replace(tzinfo=None),
+                updated_at=datetime.now(UTC).replace(tzinfo=None),
                 performance_metrics=performance_metrics,
                 hyperparameters=hyperparameters,
                 training_data_hash=training_data_hash,
@@ -329,7 +329,7 @@ class ModelRegistryManager:
                 raise ValueError(f"Model {name} v{version} not found")
             
             model.stage = target_stage.value
-            model.updated_at = datetime.utcnow()
+            model.updated_at = datetime.now(UTC).replace(tzinfo=None)
             db.commit()
             
             logger.info(f"Model {name} v{version} promoted to {target_stage.value}")
@@ -429,7 +429,7 @@ class ModelRegistryManager:
             
             model.stage = ModelStage.ARCHIVED.value
             model.is_active = False
-            model.updated_at = datetime.utcnow()
+            model.updated_at = datetime.now(UTC).replace(tzinfo=None)
             db.commit()
             
             logger.info(f"Model {name} v{version} archived")

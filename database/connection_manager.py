@@ -13,7 +13,7 @@ Enterprise-grade database connection management with support for:
 import logging
 from contextlib import contextmanager
 from typing import Optional, Dict, Any, Generator
-from sqlalchemy import create_engine, Engine, event
+from sqlalchemy import Engine, create_engine, event, text
 from sqlalchemy.engine import Connection
 from sqlalchemy.orm import sessionmaker, Session, scoped_session
 from sqlalchemy.pool import QueuePool, NullPool
@@ -203,7 +203,7 @@ class DatabaseManager:
         
         try:
             with self.engine.connect() as conn:
-                conn.execute("SELECT 1")
+                conn.execute(text("SELECT 1"))
             
             pool = self.engine.pool
             health_status = {

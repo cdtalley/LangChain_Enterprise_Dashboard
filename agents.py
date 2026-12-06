@@ -663,6 +663,16 @@ class MultiAgentSystem:
                     logger.error(f"{self.agent_name} agent error: {e}", exc_info=True)
                     return {"output": f"I encountered an error: {str(e)}. Please try rephrasing your query."}
         
+        def build_agent(tools: List[Any], system_prompt: str, label: str) -> Any:
+            """Build a LangChain 1.x agent, falling back to ProductionAgent when the model
+            does not support tool calling (e.g. the offline demo LLM)."""
+            if create_agent is not None:
+                try:
+                    return create_agent(self.llm, tools=tools, system_prompt=system_prompt)
+                except Exception as exc:
+                    logger.debug(f"create_agent unavailable for {label} agent, using ProductionAgent: {exc}")
+            return ProductionAgent(self.llm, tools, system_prompt, label)
+
         # Research Agent
         research_tools = [tool for tool in self.tools if tool.name in ["web_search", "web_scraper"]]
         if research_tools:
@@ -675,14 +685,7 @@ Your role is to:
 - Cite sources and verify information accuracy
 Always be thorough and provide well-researched responses."""
                 
-                if create_agent is not None:
-                    prompt = ChatPromptTemplate.from_messages([
-                        ("system", system_prompt),
-                        ("human", "{input}"),
-                    ])
-                    agent = create_agent(self.llm, research_tools, prompt)
-                else:
-                    agent = ProductionAgent(self.llm, research_tools, system_prompt, "Research")
+                agent = build_agent(research_tools, system_prompt, "Research")
                 agents["researcher"] = agent
                 logger.debug("Research agent created")
             except Exception as e:
@@ -700,14 +703,7 @@ Your role is to:
 - Debug and optimize code
 Always write clean, efficient, and well-documented code."""
                 
-                if create_agent is not None:
-                    prompt = ChatPromptTemplate.from_messages([
-                        ("system", system_prompt),
-                        ("human", "{input}"),
-                    ])
-                    agent = create_agent(self.llm, code_tools, prompt)
-                else:
-                    agent = ProductionAgent(self.llm, code_tools, system_prompt, "Code")
+                agent = build_agent(code_tools, system_prompt, "Code")
                 agents["coder"] = agent
                 logger.debug("Code agent created")
             except Exception as e:
@@ -724,14 +720,7 @@ Your role is to:
 - Identify patterns and trends
 Always provide thoughtful, well-reasoned analysis."""
                 
-                if create_agent is not None:
-                    prompt = ChatPromptTemplate.from_messages([
-                        ("system", system_prompt),
-                        ("human", "{input}"),
-                    ])
-                    agent = create_agent(self.llm, self.tools, prompt)
-                else:
-                    agent = ProductionAgent(self.llm, self.tools, system_prompt, "Analysis")
+                agent = build_agent(self.tools, system_prompt, "Analysis")
                 agents["analyst"] = agent
                 logger.debug("Analysis agent created")
             except Exception as e:
@@ -756,7 +745,10 @@ Always provide thoughtful, well-reasoned analysis."""
         
         try:
             # Use invoke for LangChain 1.0+ agents
-            result = self.agents[agent_name].invoke({"input": query})
+            # LangGraph agents from create_agent take a message list; ProductionAgent takes "input"
+            result = self.agents[agent_name].invoke(
+                {"messages": [{"role": "user", "content": query}], "input": query}
+            )
             if isinstance(result, dict) and "output" in result:
                 result = result["output"]
             elif isinstance(result, dict) and "messages" in result:

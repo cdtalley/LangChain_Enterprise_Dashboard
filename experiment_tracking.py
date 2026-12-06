@@ -14,7 +14,7 @@ import json
 import pickle
 import shutil
 from typing import Dict, Any, List, Optional
-from datetime import datetime
+from datetime import UTC, datetime
 from pathlib import Path
 from dataclasses import dataclass, asdict
 import logging
@@ -38,7 +38,7 @@ class ExperimentRun(Base):
     experiment_name = Column(String, index=True)
     run_name = Column(String, index=True)
     status = Column(String)  # running, completed, failed
-    start_time = Column(DateTime, default=datetime.utcnow)
+    start_time = Column(DateTime, default=lambda: datetime.now(UTC).replace(tzinfo=None))
     end_time = Column(DateTime)
     parameters = Column(JSON)
     metrics = Column(JSON)
@@ -84,7 +84,7 @@ class ExperimentTracking:
     ) -> int:
         """Start a new experiment run"""
         if run_name is None:
-            run_name = f"run_{datetime.utcnow().strftime('%Y%m%d_%H%M%S')}"
+            run_name = f"run_{datetime.now(UTC).replace(tzinfo=None).strftime('%Y%m%d_%H%M%S')}"
         
         db = self.SessionLocal()
         try:
@@ -149,7 +149,7 @@ class ExperimentTracking:
                 existing_metrics[key].append({
                     'value': float(metric_value),
                     'step': step,
-                    'timestamp': datetime.utcnow().isoformat()
+                    'timestamp': datetime.now(UTC).replace(tzinfo=None).isoformat()
                 })
             
             run.metrics = existing_metrics
@@ -188,7 +188,7 @@ class ExperimentTracking:
                 raise ValueError(f"Run {run_id} not found")
             
             run.status = status
-            run.end_time = datetime.utcnow()
+            run.end_time = datetime.now(UTC).replace(tzinfo=None)
             if notes:
                 run.notes = notes
             db.commit()

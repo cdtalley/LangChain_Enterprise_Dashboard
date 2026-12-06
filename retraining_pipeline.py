@@ -11,7 +11,7 @@ Demonstrates MLOps skills in:
 
 import logging
 import time
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 from typing import Dict, Any, Optional, List, Tuple
 from pathlib import Path
 import pandas as pd
@@ -82,7 +82,7 @@ class RetrainingPipeline:
         # Start experiment tracking
         run_id = self.tracking.start_run(
             experiment_name=f"{model_name}-training",
-            run_name=f"run-{datetime.utcnow().strftime('%Y%m%d_%H%M%S')}"
+            run_name=f"run-{datetime.now(UTC).replace(tzinfo=None).strftime('%Y%m%d_%H%M%S')}"
         )
         
         try:

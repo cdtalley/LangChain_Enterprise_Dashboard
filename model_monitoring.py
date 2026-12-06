@@ -12,7 +12,7 @@ Demonstrates advanced Python skills in:
 import numpy as np
 import pandas as pd
 from typing import Dict, Any, List, Optional, Tuple
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 from dataclasses import dataclass
 from enum import Enum
 import logging
@@ -62,7 +62,7 @@ class ModelPerformance(Base):
     id = Column(Integer, primary_key=True, index=True)
     model_name = Column(String, index=True)
     model_version = Column(String, index=True)
-    timestamp = Column(DateTime, default=datetime.utcnow, index=True)
+    timestamp = Column(DateTime, default=lambda: datetime.now(UTC).replace(tzinfo=None), index=True)
     metric_name = Column(String, index=True)
     metric_value = Column(Float)
     prediction_count = Column(Integer)
@@ -194,7 +194,7 @@ class ModelMonitoring:
         """
         db = self.SessionLocal()
         try:
-            cutoff_date = datetime.utcnow() - timedelta(days=lookback_days)
+            cutoff_date = datetime.now(UTC).replace(tzinfo=None) - timedelta(days=lookback_days)
             
             # Get recent performance metrics
             recent_metrics = db.query(ModelPerformance).filter(
@@ -277,7 +277,7 @@ class ModelMonitoring:
         """Get performance trends over time"""
         db = self.SessionLocal()
         try:
-            cutoff_date = datetime.utcnow() - timedelta(days=days)
+            cutoff_date = datetime.now(UTC).replace(tzinfo=None) - timedelta(days=days)
             
             metrics = db.query(ModelPerformance).filter(
                 ModelPerformance.model_name == model_name,
@@ -305,7 +305,7 @@ class ModelMonitoring:
         """Generate comprehensive monitoring report"""
         db = self.SessionLocal()
         try:
-            cutoff_date = datetime.utcnow() - timedelta(days=days)
+            cutoff_date = datetime.now(UTC).replace(tzinfo=None) - timedelta(days=days)
             
             # Get all metrics for this model
             metrics = db.query(ModelPerformance).filter(

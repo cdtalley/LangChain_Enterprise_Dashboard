@@ -25,10 +25,11 @@ except ImportError:
         RecursiveCharacterTextSplitter = TokenTextSplitter = SpacyTextSplitter = None
 
 try:
-    from langchain_community.embeddings import HuggingFaceEmbeddings
+    # langchain-huggingface is the maintained home; the community class is deprecated
+    from langchain_huggingface import HuggingFaceEmbeddings
 except ImportError:
     try:
-        from langchain.embeddings import HuggingFaceEmbeddings
+        from langchain_community.embeddings import HuggingFaceEmbeddings
     except ImportError:
         HuggingFaceEmbeddings = None
 

@@ -3,7 +3,7 @@
 import numpy as np
 import pandas as pd
 from typing import Dict, Any, List, Optional, Tuple
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 from dataclasses import dataclass, asdict
 from enum import Enum
 import logging
@@ -52,7 +52,7 @@ class ExperimentConfig:
     
     def __post_init__(self):
         if self.created_at is None:
-            self.created_at = datetime.utcnow()
+            self.created_at = datetime.now(UTC).replace(tzinfo=None)
     
     def to_dict(self) -> Dict[str, Any]:
         """Convert to dictionary"""
@@ -80,7 +80,7 @@ class Experiment(Base):
     significance_level = Column(Float)
     power = Column(Float)
     status = Column(String, default=ExperimentStatus.DRAFT.value)
-    created_at = Column(DateTime, default=datetime.utcnow)
+    created_at = Column(DateTime, default=lambda: datetime.now(UTC).replace(tzinfo=None))
     started_at = Column(DateTime)
     completed_at = Column(DateTime)
     results = Column(JSON)
@@ -95,7 +95,7 @@ class ExperimentEvent(Base):
     user_id = Column(String, index=True)
     variant = Column(String)  # "baseline" or "treatment"
     metric_value = Column(Float)
-    timestamp = Column(DateTime, default=datetime.utcnow)
+    timestamp = Column(DateTime, default=lambda: datetime.now(UTC).replace(tzinfo=None))
     extra_metadata = Column(JSON, name='metadata')  # Use name='metadata' to keep DB column name
 
 
@@ -143,7 +143,7 @@ class ABTestingFramework:
                 raise ValueError(f"Experiment {experiment_id} not found")
             
             experiment.status = ExperimentStatus.RUNNING.value
-            experiment.started_at = datetime.utcnow()
+            experiment.started_at = datetime.now(UTC).replace(tzinfo=None)
             db.commit()
             logger.debug(f"Experiment {experiment_id} started")
         finally:

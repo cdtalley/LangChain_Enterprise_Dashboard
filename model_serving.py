@@ -17,7 +17,7 @@ import numpy as np
 import pandas as pd
 import logging
 import time
-from datetime import datetime
+from datetime import UTC, datetime
 from model_registry import ModelRegistryManager, ModelStage
 from model_monitoring import ModelMonitoring
 
@@ -142,7 +142,7 @@ class ModelServingAPI:
                 model_version=metadata['version'],
                 probabilities=probabilities,
                 inference_time_ms=inference_time,
-                timestamp=datetime.utcnow().isoformat()
+                timestamp=datetime.now(UTC).replace(tzinfo=None).isoformat()
             )
             
         except ValueError as e:
@@ -204,7 +204,7 @@ class ModelServingAPI:
                 model_version=metadata['version'],
                 total_inference_time_ms=total_time,
                 avg_inference_time_ms=avg_time,
-                timestamp=datetime.utcnow().isoformat()
+                timestamp=datetime.now(UTC).replace(tzinfo=None).isoformat()
             )
             
         except ValueError as e:
@@ -319,7 +319,7 @@ def create_model_serving_app(registry: ModelRegistryManager, monitoring: ModelMo
         return {
             "status": "healthy",
             "loaded_models": len(serving_api.loaded_models),
-            "timestamp": datetime.utcnow().isoformat()
+            "timestamp": datetime.now(UTC).replace(tzinfo=None).isoformat()
         }
     
     return app
