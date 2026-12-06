@@ -44,7 +44,7 @@ The workflow:
 
 After deployment, the dashboard will be available at:
 ```
-https://<your-username>.github.io/LangChain_Enterprise_Dashboard/
+https://cdtalley.github.io/LangChain_Enterprise_Dashboard/
 ```
 
 ## Initial Setup (One-Time)

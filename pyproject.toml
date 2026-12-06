@@ -6,7 +6,7 @@ readme = "README.md"
 requires-python = ">=3.11"
 license = {text = "MIT"}
 authors = [
-    {name = "Your Name", email = "your.email@example.com"}
+    {name = "Drake Talley", email = "drake.talley.ai@gmail.com"}
 ]
 keywords = ["langchain", "ai", "mlops", "llm", "rag", "machine-learning"]
 classifiers = [
@@ -89,10 +89,10 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/yourusername/langchain-enterprise-workbench"
-Documentation = "https://github.com/yourusername/langchain-enterprise-workbench#readme"
-Repository = "https://github.com/yourusername/langchain-enterprise-workbench"
-Issues = "https://github.com/yourusername/langchain-enterprise-workbench/issues"
+Homepage = "https://github.com/cdtalley/LangChain_Enterprise_Dashboard"
+Documentation = "https://github.com/cdtalley/LangChain_Enterprise_Dashboard#readme"
+Repository = "https://github.com/cdtalley/LangChain_Enterprise_Dashboard"
+Issues = "https://github.com/cdtalley/LangChain_Enterprise_Dashboard/issues"
 
 [build-system]
 requires = ["hatchling"]
