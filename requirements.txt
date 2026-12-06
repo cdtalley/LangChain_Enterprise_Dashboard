@@ -87,7 +87,7 @@ accelerate>=0.25.0
 datasets>=2.14.0
 
 # Advanced Agentic AI
-langgraph>=0.0.20
+langgraph>=1.2.25
 langchain-openai>=0.0.5
 
 # Multi-Cloud Gen AI
