@@ -115,12 +115,6 @@ model_id = train_contract_classification_model()
 
 ## 📈 Impact
 
-### **For Interviews**
-- Shows end-to-end ML workflow
-- Demonstrates data engineering skills
-- Proves MLOps integration
-- Highlights domain knowledge (contracts)
-
 ### **For Portfolio**
 - Real datasets and models
 - Production-ready code

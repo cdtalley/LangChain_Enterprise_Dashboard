@@ -179,12 +179,6 @@ streamlit run streamlit_app.py --server.port 8501
 - **Error Handling**: Comprehensive error management
 - **Extensible**: Easy to add new features
 
-### For Employers
-- **Production-Ready**: Not just a demo, but enterprise-grade
-- **Comprehensive**: Covers entire ML lifecycle
-- **Professional**: Beautiful, polished interface
-- **Scalable**: Built with best practices
-
 ---
 
 ## 🔮 Future Enhancements (Ideas)

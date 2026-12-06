@@ -242,8 +242,6 @@
 - ✅ QUICK_START.md
 - ✅ INTEGRATION_GUIDE.md
 - ✅ PROJECT_SHOWCASE.md
-- ✅ SKILLS_GAP_ANALYSIS.md
-- ✅ FINQUERY_SKILLS_MATCH.md
 - ✅ Code examples in `examples/`
 
 ---
