@@ -1,6 +1,6 @@
 # LangChain Enterprise AI Workbench
 
-Enterprise GenAI orchestration platform: multi-agent AI, RAG, local LLM support, MLOps tooling. Next.js/TypeScript frontend; demo data and core logic run client-side.
+Front-end workbench for GenAI and MLOps workflows (Next.js 14, TypeScript). The experimentation core is real: A/B testing statistics, experiment tracking, a model registry and persistence all run client-side. The agent, RAG and fine-tuning screens are interface prototypes over simulated responses. [docs/WHAT_IS_REAL.md](docs/WHAT_IS_REAL.md) maps every module to real or simulated.
 
 ![Next.js](https://img.shields.io/badge/Next.js-14.2-black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.3-blue)
@@ -10,37 +10,24 @@ Enterprise GenAI orchestration platform: multi-agent AI, RAG, local LLM support,
 
 ---
 
-## Key Features
+## What is implemented
 
-### Multi-Agent AI
-- Agent routing (Researcher, Coder, Analyst) with task delegation
-- Context sharing and coordinated execution
-- Streaming responses
+### Experimentation core (real, in `lib/`)
+- A/B testing engine: t-test, chi-square and Mann-Whitney U with p-values computed from the data, plus a power and sample-size calculator (`ab-testing.ts`)
+- Experiment tracking with parameter and metric history, start and end times (`experiment-tracking.ts`)
+- Model registry with versioning and lifecycle states
+- Seeded synthetic data generator (Box-Muller, log-normal, Poisson, correlated features): same seed, same output (`demo-data-generator.ts`)
+- localStorage persistence with cross-tab sync
 
-### RAG Pipeline
-- Hybrid search (semantic + keyword/BM25)
-- Chunking and metadata filtering
-- Private data support
+### Interface prototypes (simulated responses)
+- **Multi-agent console:** routing and delegation views for Researcher, Coder and Analyst agents
+- **RAG console:** hybrid search (semantic plus BM25) and metadata-filter views
+- **Local LLM and fine-tuning screens:** LoRA, QLoRA and PEFT workflow views
 
-### Local LLM
-- LLaMA, Mistral, GPT4All, etc.
-- Local inference; optional cloud toggle
-- On-prem option for sensitive data
-
-### LLM Fine-Tuning
-- LoRA, QLoRA, PEFT
-- Pipeline from data to deployment
-
-### MLOps
-- Model registry (versioning, lifecycle)
-- A/B testing (t-test, chi-square, Mann-Whitney; sample size)
-- Experiment tracking (MLflow-like; params/metrics)
-- Model monitoring (drift, performance)
+Wiring these to a live backend (LLM calls, embeddings plus a vector store, GPU training) is the next layer; the list of what that requires is in `docs/WHAT_IS_REAL.md`.
 
 ### Analytics
-- Dashboards (Recharts)
-- Data profiling
-- Statistical tests, time series
+- Recharts dashboards, data profiling and time series views
 
 ---
 
@@ -57,7 +44,7 @@ Enterprise GenAI orchestration platform: multi-agent AI, RAG, local LLM support,
 **Prerequisites:** Node.js 18+, npm or yarn
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/cdtalley/LangChain_Enterprise_Dashboard.git
 cd LangChain_Enterprise_Dashboard
 npm install
 npm run dev
@@ -77,13 +64,9 @@ App: `http://localhost:3000`
 
 ---
 
-## Use Cases
+## Where it fits
 
-- Enterprise GenAI apps (secure, scalable)
-- R&D and prototyping
-- Data analysis and dashboards
-- MLOps lifecycle
-- Local/private LLM deployment
+A reference front end for the operator layer of a GenAI platform, and a working client-side experimentation engine for A/B tests on model and prompt variants.
 
 ---
 
