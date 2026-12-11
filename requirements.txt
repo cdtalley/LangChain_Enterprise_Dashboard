@@ -57,7 +57,7 @@ passlib[bcrypt]>=1.7.4
 
 # Performance
 aiofiles>=23.2.1
-asyncio-mqtt>=0.16.1
+asyncio-mqtt>=0.16.2
 
 # Development & Testing
 pytest>=7.4.0
