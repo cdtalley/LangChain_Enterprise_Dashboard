@@ -6,7 +6,7 @@ readme = "README.md"
 requires-python = ">=3.11"
 license = {text = "MIT"}
 authors = [
-    {name = "Drake Talley", email = "drake.talley.ai@gmail.com"}
+    {name = "Drake Talley"}
 ]
 keywords = ["langchain", "ai", "mlops", "llm", "rag", "machine-learning"]
 classifiers = [
