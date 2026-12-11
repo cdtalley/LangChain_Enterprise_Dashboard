@@ -81,7 +81,7 @@ pytesseract>=0.3.10
 unstructured>=0.10.0
 
 # LLM Fine-Tuning (LoRA, QLoRA, PEFT)
-peft>=0.7.0
+peft>=0.22.0
 bitsandbytes>=0.41.0
 accelerate>=0.25.0
 datasets>=2.14.0
