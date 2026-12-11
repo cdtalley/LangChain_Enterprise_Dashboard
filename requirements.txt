@@ -83,7 +83,7 @@ unstructured>=0.10.0
 # LLM Fine-Tuning (LoRA, QLoRA, PEFT)
 peft>=0.7.0
 bitsandbytes>=0.41.0
-accelerate>=0.25.0
+accelerate>=1.16.0
 datasets>=2.14.0
 
 # Advanced Agentic AI
