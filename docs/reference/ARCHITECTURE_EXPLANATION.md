@@ -18,32 +18,32 @@ The Python files form the backend with ML capabilities:
 ```
 Python Backend (Original Streamlit App)
 ├── Core ML Modules
-│   ├── agents.py              → Multi-agent AI system
-│   ├── advanced_rag.py        → RAG pipeline with hybrid search
-│   ├── ab_testing.py          → Statistical A/B testing framework
-│   ├── experiment_tracking.py → MLflow-like experiment tracking
-│   ├── model_registry.py      → Model versioning & lifecycle
-│   └── model_monitoring.py    → Real-time performance monitoring
+│   ├── agents.py               Multi-agent AI system
+│   ├── advanced_rag.py         RAG pipeline with hybrid search
+│   ├── ab_testing.py           Statistical A/B testing framework
+│   ├── experiment_tracking.py  MLflow-like experiment tracking
+│   ├── model_registry.py       Model versioning & lifecycle
+│   └── model_monitoring.py     Real-time performance monitoring
 │
 ├── Data & Infrastructure
-│   ├── demo_data_generator.py → Realistic dataset generation
-│   ├── ml_datasets/           → ML dataset loaders & trainers
-│   ├── database/              → SQLAlchemy models & adapters
-│   ├── feature_store.py      → Feature engineering & storage
-│   └── data_validation.py     → Data quality checks
+│   ├── demo_data_generator.py  Realistic dataset generation
+│   ├── ml_datasets/            ML dataset loaders & trainers
+│   ├── database/               SQLAlchemy models & adapters
+│   ├── feature_store.py       Feature engineering & storage
+│   └── data_validation.py      Data quality checks
 │
 ├── LLM & AI Features
-│   ├── llm_fine_tuning.py     → LoRA/QLoRA fine-tuning
-│   ├── langchain_callbacks.py → Token tracking & reasoning
-│   ├── langchain_visualizations.py → Execution flow diagrams
-│   ├── context_engineering.py → Prompt optimization
-│   └── document_processing.py → PDF/text processing
+│   ├── llm_fine_tuning.py      LoRA/QLoRA fine-tuning
+│   ├── langchain_callbacks.py  Token tracking & reasoning
+│   ├── langchain_visualizations.py  Execution flow diagrams
+│   ├── context_engineering.py  Prompt optimization
+│   └── document_processing.py  PDF/text processing
 │
 ├── Infrastructure & DevOps
-│   ├── model_serving.py       → FastAPI model serving
-│   ├── retraining_pipeline.py → Automated retraining
-│   ├── config.py              → Centralized configuration
-│   └── vector_persistence.py  → Vector DB management
+│   ├── model_serving.py        FastAPI model serving
+│   ├── retraining_pipeline.py  Automated retraining
+│   ├── config.py               Centralized configuration
+│   └── vector_persistence.py   Vector DB management
 │
 └── Cloud Integrations
     ├── azure_openai_integration.py
@@ -64,28 +64,28 @@ The TypeScript/React frontend provides an interactive dashboard:
 ```
 Next.js Frontend (Current Application)
 ├── app/
-│   ├── layout.tsx            → Root layout with providers
-│   └── page.tsx              → Main router & navigation
+│   ├── layout.tsx             Root layout with providers
+│   └── page.tsx               Main router & navigation
 │
 ├── components/
-│   ├── pages/                → 18 feature pages
+│   ├── pages/                 18 feature pages
 │   │   ├── ABTestingPage.tsx
 │   │   ├── ExperimentsPage.tsx
 │   │   ├── MultiAgentPage.tsx
 │   │   └── ... (15 more)
 │   │
-│   └── shared/               → Reusable UI components
+│   └── shared/                Reusable UI components
 │       ├── DataTable.tsx
 │       ├── MetricCard.tsx
 │       └── Tour.tsx
 │
-└── lib/                      → Ported Python logic
-    ├── ab-testing.ts         → TypeScript port of ab_testing.py
-    ├── experiment-tracking.ts → Port of experiment_tracking.py
-    ├── demo-data-generator.ts → Port of demo_data_generator.py
-    ├── persistence.ts        → localStorage state management
-    ├── DataContext.tsx       → Global state provider
-    └── TourContext.tsx       → Interactive tour system
+└── lib/                       Ported Python logic
+    ├── ab-testing.ts          TypeScript port of ab_testing.py
+    ├── experiment-tracking.ts  Port of experiment_tracking.py
+    ├── demo-data-generator.ts  Port of demo_data_generator.py
+    ├── persistence.ts         localStorage state management
+    ├── DataContext.tsx        Global state provider
+    └── TourContext.tsx        Interactive tour system
 ```
 
 **Key Insight**: The frontend **ports the core Python logic to TypeScript** to run client-side, demonstrating:
@@ -96,17 +96,17 @@ Next.js Frontend (Current Application)
 
 ---
 
-## 🔗 How Python Modules Connect (The Backend Story)
+## How Python Modules Connect (The Backend Story)
 
 ### **1. Configuration Layer** (`config.py`)
 **Purpose**: Centralized configuration management
 
 ```python
 # config.py provides settings for ALL modules
-Config.DATABASE_URL      → Used by database/ modules
-Config.DEFAULT_LLM_MODEL  → Used by agents.py, advanced_rag.py
-Config.CHUNK_SIZE        → Used by advanced_rag.py
-Config.AGENT_MEMORY_SIZE → Used by agents.py
+Config.DATABASE_URL       Used by database/ modules
+Config.DEFAULT_LLM_MODEL   Used by agents.py, advanced_rag.py
+Config.CHUNK_SIZE         Used by advanced_rag.py
+Config.AGENT_MEMORY_SIZE  Used by agents.py
 ```
 
 **Why it matters**: This is **dependency injection** - modules don't hardcode values, they read from config. This makes the system:
@@ -119,11 +119,11 @@ Config.AGENT_MEMORY_SIZE → Used by agents.py
 
 ```python
 # demo_data_generator.py generates data used by:
-├── Enterprise Demo Dashboard  → Finance, E-commerce, Marketing data
-├── Analytics Dashboard         → Statistical analysis datasets
-├── Model Registry             → Model performance metrics
-├── A/B Testing                → Experiment data
-└── Monitoring                 → Performance time series
+├── Enterprise Demo Dashboard   Finance, E-commerce, Marketing data
+├── Analytics Dashboard          Statistical analysis datasets
+├── Model Registry              Model performance metrics
+├── A/B Testing                 Experiment data
+└── Monitoring                  Performance time series
 ```
 
 **Why it matters**: Demonstrates **data engineering** skills - generating realistic, correlated data that mimics real-world distributions.
@@ -133,10 +133,10 @@ Config.AGENT_MEMORY_SIZE → Used by agents.py
 #### **A/B Testing Framework** (`ab_testing.py`)
 ```python
 # ab_testing.py provides:
-├── ExperimentConfig          → Defines experiment parameters
-├── ABTestingFramework        → Manages experiments
-├── Statistical tests         → t-test, chi-square, Mann-Whitney U
-└── Sample size calculator    → Power analysis
+├── ExperimentConfig           Defines experiment parameters
+├── ABTestingFramework         Manages experiments
+├── Statistical tests          t-test, chi-square, Mann-Whitney U
+└── Sample size calculator     Power analysis
 ```
 
 **Connections**:
@@ -147,10 +147,10 @@ Config.AGENT_MEMORY_SIZE → Used by agents.py
 #### **Experiment Tracking** (`experiment_tracking.py`)
 ```python
 # experiment_tracking.py provides:
-├── ExperimentTracking        → MLflow-like tracking
-├── Run management            → Create, log, compare runs
-├── Parameter logging         → Track hyperparameters
-└── Metric history            → Time-series metrics
+├── ExperimentTracking         MLflow-like tracking
+├── Run management             Create, log, compare runs
+├── Parameter logging          Track hyperparameters
+└── Metric history             Time-series metrics
 ```
 
 **Connections**:
@@ -161,10 +161,10 @@ Config.AGENT_MEMORY_SIZE → Used by agents.py
 #### **Model Registry** (`model_registry.py`)
 ```python
 # model_registry.py provides:
-├── ModelRegistryManager      → Version control for models
-├── ModelStage                → Development → Staging → Production
-├── Performance tracking      → Accuracy, latency, drift
-└── Model comparison          → Compare versions
+├── ModelRegistryManager       Version control for models
+├── ModelStage                 Development  Staging  Production
+├── Performance tracking       Accuracy, latency, drift
+└── Model comparison           Compare versions
 ```
 
 **Connections**:
@@ -177,10 +177,10 @@ Config.AGENT_MEMORY_SIZE → Used by agents.py
 #### **Multi-Agent System** (`agents.py`)
 ```python
 # agents.py provides:
-├── MultiAgentSystem          → Orchestrates multiple agents
-├── Specialized agents        → Researcher, Coder, Analyst
-├── Agent routing             → Intelligent task delegation
-└── Tool integration          → Python execution, web scraping
+├── MultiAgentSystem           Orchestrates multiple agents
+├── Specialized agents         Researcher, Coder, Analyst
+├── Agent routing              Intelligent task delegation
+└── Tool integration           Python execution, web scraping
 ```
 
 **Connections**:
@@ -191,10 +191,10 @@ Config.AGENT_MEMORY_SIZE → Used by agents.py
 #### **Advanced RAG** (`advanced_rag.py`)
 ```python
 # advanced_rag.py provides:
-├── AdvancedRAGSystem         → Document processing & retrieval
-├── Hybrid search            → Semantic + keyword (BM25)
-├── Chunking strategies      → Recursive, token-based, spaCy
-└── Vector store integration → Chroma, FAISS
+├── AdvancedRAGSystem          Document processing & retrieval
+├── Hybrid search             Semantic + keyword (BM25)
+├── Chunking strategies       Recursive, token-based, spaCy
+└── Vector store integration  Chroma, FAISS
 ```
 
 **Connections**:
@@ -207,26 +207,26 @@ Config.AGENT_MEMORY_SIZE → Used by agents.py
 #### **Database Layer** (`database/`)
 ```python
 # database/ provides:
-├── models.py                 → SQLAlchemy ORM models
-├── adapters.py              → Database abstraction layer
-└── connection_manager.py    → Connection pooling
+├── models.py                  SQLAlchemy ORM models
+├── adapters.py               Database abstraction layer
+└── connection_manager.py     Connection pooling
 ```
 
 **Used by**:
-- `ab_testing.py` → Store experiments
-- `experiment_tracking.py` → Store runs
-- `model_registry.py` → Store model metadata
-- `feature_store.py` → Store features
+- `ab_testing.py`  Store experiments
+- `experiment_tracking.py`  Store runs
+- `model_registry.py`  Store model metadata
+- `feature_store.py`  Store features
 
 **Why it matters**: Demonstrates **database design** skills - proper ORM usage, connection management, and abstraction layers.
 
 #### **Model Serving** (`model_serving.py`)
 ```python
 # model_serving.py provides:
-├── FastAPI endpoints         → REST API for predictions
-├── Batch inference           → High-throughput predictions
-├── Model caching             → In-memory model loading
-└── Performance monitoring    → Latency tracking
+├── FastAPI endpoints          REST API for predictions
+├── Batch inference            High-throughput predictions
+├── Model caching              In-memory model loading
+└── Performance monitoring     Latency tracking
 ```
 
 **Connections**:
@@ -236,9 +236,9 @@ Config.AGENT_MEMORY_SIZE → Used by agents.py
 
 ---
 
-## 🔄 How Frontend Connects to Backend Logic
+## How Frontend Connects to Backend Logic
 
-### **Migration Strategy: Python → TypeScript Port**
+### **Migration Strategy: Python  TypeScript Port**
 
 The Next.js app **ports the core Python logic** to TypeScript for client-side execution:
 
@@ -258,15 +258,15 @@ The Next.js app **ports the core Python logic** to TypeScript for client-side ex
 
 ```
 User Interaction
-    ↓
+    
 React Component (e.g., ABTestingPage.tsx)
-    ↓
+    
 lib/ab-testing.ts (Business Logic)
-    ↓
+    
 lib/persistence.ts (localStorage)
-    ↓
+    
 DataContext (Global State)
-    ↓
+    
 All Components (Reactive Updates)
 ```
 
@@ -302,7 +302,7 @@ All Components (Reactive Updates)
 
 ```typescript
 // lib/demo-data-generator.ts generates:
-- Correlated features (e.g., income → spending)
+- Correlated features (e.g., income  spending)
 - Realistic distributions (normal, log-normal, Poisson)
 - Time-series with trends and seasonality
 - Categorical data with realistic frequencies
@@ -421,7 +421,7 @@ All Components (Reactive Updates)
 
 ## Deep Dive: Individual Modules
 
-### **A/B Testing Module** (`ab_testing.py` → `lib/ab-testing.ts`)
+### **A/B Testing Module** (`ab_testing.py`  `lib/ab-testing.ts`)
 
 **What it does**: Runs statistical experiments to compare two versions of a model
 
@@ -445,7 +445,7 @@ if (metricType === MetricType.CONTINUOUS) {
 }
 ```
 
-### **Experiment Tracking Module** (`experiment_tracking.py` → `lib/experiment-tracking.ts`)
+### **Experiment Tracking Module** (`experiment_tracking.py`  `lib/experiment-tracking.ts`)
 
 **What it does**: Tracks ML experiments like MLflow
 
@@ -467,7 +467,7 @@ const run = {
 };
 ```
 
-### **Data Generator Module** (`demo_data_generator.py` → `lib/demo-data-generator.ts`)
+### **Data Generator Module** (`demo_data_generator.py`  `lib/demo-data-generator.ts`)
 
 **What it does**: Generates realistic fake datasets
 
@@ -493,41 +493,41 @@ const spending = income * 0.3 + generateNormal(0, 2000); // Correlated
 │                    Next.js Frontend                         │
 │  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐     │
 │  │  18 Pages    │  │  Components  │  │   Context    │     │
-│  │  (React)     │→ │  (UI Layer)  │→ │  (State)     │     │
+│  │  (React)     │ │  (UI Layer)  │ │  (State)     │     │
 │  └──────────────┘  └──────────────┘  └──────────────┘     │
-│         ↓                  ↓                  ↓             │
+│                                                          │
 │  ┌─────────────────────────────────────────────────────┐  │
 │  │         TypeScript Business Logic (lib/)            │  │
 │  │  ┌──────────────┐  ┌──────────────┐  ┌──────────┐ │  │
 │  │  │ ab-testing   │  │ experiment-  │  │ demo-    │ │  │
 │  │  │    .ts       │  │ tracking.ts  │  │ data-    │ │  │
 │  │  └──────────────┘  └──────────────┘  │ generator│ │  │
-│  │         ↓                  ↓          └──────────┘ │  │
+│  │                                     └──────────┘ │  │
 │  │  ┌──────────────────────────────────────────────┐ │  │
 │  │  │         persistence.ts (localStorage)        │ │  │
 │  │  └──────────────────────────────────────────────┘ │  │
 │  └─────────────────────────────────────────────────────┘  │
 └─────────────────────────────────────────────────────────────┘
-                          ↕ (Ported Logic)
+                           (Ported Logic)
 ┌─────────────────────────────────────────────────────────────┐
 │                    Python Backend                            │
 │  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐     │
 │  │ ab_testing   │  │ experiment_  │  │ demo_data_   │     │
 │  │    .py       │  │ tracking.py  │  │ generator.py│     │
 │  └──────────────┘  └──────────────┘  └──────────────┘     │
-│         ↓                  ↓                  ↓             │
+│                                                          │
 │  ┌─────────────────────────────────────────────────────┐  │
 │  │         database/ (SQLAlchemy)                       │  │
 │  │  ┌──────────┐  ┌──────────┐  ┌──────────┐          │  │
 │  │  │ models   │  │adapters  │  │connection│          │  │
 │  │  └──────────┘  └──────────┘  └──────────┘          │  │
 │  └─────────────────────────────────────────────────────┘  │
-│         ↓                                                  │
+│                                                           │
 │  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐   │
 │  │ agents.py    │  │ advanced_rag │  │ model_       │   │
 │  │              │  │    .py       │  │ registry.py   │   │
 │  └──────────────┘  └──────────────┘  └──────────────┘   │
-│         ↓                  ↓                  ↓            │
+│                                                         │
 │  ┌─────────────────────────────────────────────────────┐  │
 │  │              config.py (Central Config)            │  │
 │  └─────────────────────────────────────────────────────┘  │
@@ -539,7 +539,7 @@ const spending = income * 0.3 + generateNormal(0, 2000); // Correlated
 ## Key Takeaways
 
 1. **Two-Layer Architecture**: Python backend modules + Next.js frontend
-2. **Language Portability**: Core algorithms ported Python → TypeScript
+2. **Language Portability**: Core algorithms ported Python  TypeScript
 3. **Separation of Concerns**: UI, logic, state, and persistence are separate
 4. **Production-Ready Patterns**: Error handling, configuration, testing
 5. **Statistical Rigor**: Implemented tests yourself, not just using libraries
@@ -547,7 +547,7 @@ const spending = income * 0.3 + generateNormal(0, 2000); // Correlated
 
 ---
 
-## 📝 Quick Reference: Module Purposes
+## Quick Reference: Module Purposes
 
 | Python File | Purpose | TypeScript Equivalent |
 |------------|---------|---------------------|

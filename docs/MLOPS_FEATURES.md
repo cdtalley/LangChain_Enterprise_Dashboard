@@ -1,4 +1,4 @@
-# 🚀 MLOps Features & Capabilities
+# MLOps Features & Capabilities
 
 ## Overview
 
@@ -14,19 +14,19 @@ This project demonstrates **production-ready MLOps capabilities** through a comp
 
 ---
 
-## 🎯 Core MLOps Components
+## Core MLOps Components
 
 ### 1. Model Serving API (`model_serving.py`)
 
 **Production-ready model serving with FastAPI**
 
 #### Features:
-- ✅ **Real-time Inference**: Single prediction endpoints
-- ✅ **Batch Inference**: High-throughput batch predictions
-- ✅ **Model Versioning**: Serve specific model versions
-- ✅ **Performance Monitoring**: Automatic inference time tracking
-- ✅ **Request Validation**: Pydantic-based input validation
-- ✅ **Model Caching**: In-memory model loading for low latency
+- **Real-time Inference**: Single prediction endpoints
+- **Batch Inference**: High-throughput batch predictions
+- **Model Versioning**: Serve specific model versions
+- **Performance Monitoring**: Automatic inference time tracking
+- **Request Validation**: Pydantic-based input validation
+- **Model Caching**: In-memory model loading for low latency
 
 #### API Endpoints:
 ```python
@@ -63,12 +63,12 @@ response = requests.post("/api/v1/models/predict/batch", json={
 **Production feature store for online and offline serving**
 
 #### Features:
-- ✅ **Feature Versioning**: Track feature set versions
-- ✅ **Online Serving**: Low-latency feature retrieval (<10ms)
-- ✅ **Offline Serving**: Batch feature extraction for training
-- ✅ **Feature Validation**: Schema and constraint validation
-- ✅ **Feature Statistics**: Automatic feature profiling
-- ✅ **Caching**: In-memory cache for fast access
+- **Feature Versioning**: Track feature set versions
+- **Online Serving**: Low-latency feature retrieval (<10ms)
+- **Offline Serving**: Batch feature extraction for training
+- **Feature Validation**: Schema and constraint validation
+- **Feature Statistics**: Automatic feature profiling
+- **Caching**: In-memory cache for fast access
 
 #### Key Capabilities:
 ```python
@@ -101,11 +101,11 @@ df = feature_store.get_offline_features(
 **Production data quality and validation**
 
 #### Features:
-- ✅ **Schema Validation**: Type and structure checking
-- ✅ **Data Quality Checks**: Missing values, duplicates, outliers
-- ✅ **Drift Detection**: Compare reference vs current data
-- ✅ **Anomaly Detection**: Statistical outlier detection
-- ✅ **Data Profiling**: Comprehensive data statistics
+- **Schema Validation**: Type and structure checking
+- **Data Quality Checks**: Missing values, duplicates, outliers
+- **Drift Detection**: Compare reference vs current data
+- **Anomaly Detection**: Statistical outlier detection
+- **Data Profiling**: Comprehensive data statistics
 
 #### Validation Checks:
 - Missing value detection (>10% threshold)
@@ -121,11 +121,11 @@ df = feature_store.get_offline_features(
 **Automated model retraining workflow**
 
 #### Features:
-- ✅ **Automated Triggers**: Performance-based retraining
-- ✅ **Model Comparison**: Automatic new vs baseline comparison
-- ✅ **Automated Promotion**: Promote better models to staging
-- ✅ **Experiment Tracking**: Integrated with experiment tracking
-- ✅ **Performance Monitoring**: Uses monitoring for triggers
+- **Automated Triggers**: Performance-based retraining
+- **Model Comparison**: Automatic new vs baseline comparison
+- **Automated Promotion**: Promote better models to staging
+- **Experiment Tracking**: Integrated with experiment tracking
+- **Performance Monitoring**: Uses monitoring for triggers
 
 #### Workflow:
 1. **Check if retraining needed** (performance degradation, drift)
@@ -174,12 +174,12 @@ df = feature_store.get_offline_features(
 **Production Kubernetes configuration**
 
 #### Features:
-- ✅ **Deployment**: Multi-replica deployment
-- ✅ **Service**: LoadBalancer service
-- ✅ **Autoscaling**: HPA based on CPU/memory
-- ✅ **Health Checks**: Liveness and readiness probes
-- ✅ **Resource Limits**: CPU and memory constraints
-- ✅ **Secrets Management**: Environment-based secrets
+- **Deployment**: Multi-replica deployment
+- **Service**: LoadBalancer service
+- **Autoscaling**: HPA based on CPU/memory
+- **Health Checks**: Liveness and readiness probes
+- **Resource Limits**: CPU and memory constraints
+- **Secrets Management**: Environment-based secrets
 
 #### Configuration:
 - **Replicas**: 3 (min) to 10 (max)
@@ -189,7 +189,7 @@ df = feature_store.get_offline_features(
 
 ---
 
-## 📊 MLOps Architecture
+## MLOps Architecture
 
 ```
 ┌─────────────────┐
@@ -232,45 +232,45 @@ df = feature_store.get_offline_features(
 
 ---
 
-## 🛠️ MLOps Skills Demonstrated
+## MLOps Skills Demonstrated
 
 ### **Infrastructure & Deployment**:
-- ✅ Kubernetes orchestration
-- ✅ Docker containerization
-- ✅ CI/CD pipeline automation
-- ✅ Infrastructure as code
-- ✅ Secrets management
+- Kubernetes orchestration
+- Docker containerization
+- CI/CD pipeline automation
+- Infrastructure as code
+- Secrets management
 
 ### **Model Operations**:
-- ✅ Model versioning and registry
-- ✅ Model serving (real-time & batch)
-- ✅ Automated retraining
-- ✅ Model promotion workflows
-- ✅ A/B testing integration
+- Model versioning and registry
+- Model serving (real-time & batch)
+- Automated retraining
+- Model promotion workflows
+- A/B testing integration
 
 ### **Data Operations**:
-- ✅ Feature store (online/offline)
-- ✅ Data validation pipelines
-- ✅ Data quality monitoring
-- ✅ Drift detection
+- Feature store (online/offline)
+- Data validation pipelines
+- Data quality monitoring
+- Drift detection
 
 ### **Monitoring & Observability**:
-- ✅ Performance monitoring
-- ✅ Model drift detection
-- ✅ Inference time tracking
-- ✅ Health checks
-- ✅ Metrics collection
+- Performance monitoring
+- Model drift detection
+- Inference time tracking
+- Health checks
+- Metrics collection
 
 ### **DevOps Practices**:
-- ✅ Automated testing
-- ✅ Code quality checks
-- ✅ Security scanning
-- ✅ Load testing
-- ✅ Deployment automation
+- Automated testing
+- Code quality checks
+- Security scanning
+- Load testing
+- Deployment automation
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ### 1. Start Model Serving API:
 ```bash
@@ -295,22 +295,22 @@ git push origin main
 
 ---
 
-## 📈 Production Readiness Checklist
+## Production Readiness Checklist
 
-- ✅ **Model Versioning**: Full version control
-- ✅ **Model Serving**: Production API endpoints
-- ✅ **Feature Store**: Online/offline serving
-- ✅ **Data Validation**: Quality checks
-- ✅ **Monitoring**: Performance tracking
-- ✅ **CI/CD**: Automated pipelines
-- ✅ **Containerization**: Docker support
-- ✅ **Orchestration**: Kubernetes configs
-- ✅ **Security**: Scanning and validation
-- ✅ **Testing**: Unit, integration, load tests
+- **Model Versioning**: Full version control
+- **Model Serving**: Production API endpoints
+- **Feature Store**: Online/offline serving
+- **Data Validation**: Quality checks
+- **Monitoring**: Performance tracking
+- **CI/CD**: Automated pipelines
+- **Containerization**: Docker support
+- **Orchestration**: Kubernetes configs
+- **Security**: Scanning and validation
+- **Testing**: Unit, integration, load tests
 
 ---
 
-## 💼 Perfect For These Roles
+## Perfect For These Roles
 
 - **MLOps Engineer**: Full pipeline automation
 - **ML Engineer**: Model serving and deployment
@@ -319,7 +319,7 @@ git push origin main
 
 ---
 
-## 🎯 Key Differentiators
+## Key Differentiators
 
 1. **Production-Ready**: Not just demos, actual production code
 2. **Comprehensive**: Covers entire MLOps lifecycle

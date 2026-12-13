@@ -1,4 +1,4 @@
-# 🏗️ Architecture Diagram
+# Architecture Diagram
 
 **Visual representation of how everything connects**
 
@@ -37,9 +37,9 @@
 │                    │ (localStorage)│                            │
 │                    └───────────────┘                            │
 └─────────────────────────────────────────────────────────────────┘
-                              ↕
+                              
                     (Logic Ported From)
-                              ↕
+                              
 ┌─────────────────────────────────────────────────────────────────┐
 │                      PYTHON BACKEND MODULES                      │
 │                    (Original Streamlit App)                     │
@@ -251,7 +251,7 @@ app/page.tsx (Main Router)
 │  └──────────┘  └──────────┘  └──────────┘              │
 │                                                           │
 └─────────────────────────────────────────────────────────┘
-                          ↕
+                          
 ┌─────────────────────────────────────────────────────────┐
 │                    BUSINESS LOGIC                        │
 ├─────────────────────────────────────────────────────────┤
@@ -263,7 +263,7 @@ app/page.tsx (Main Router)
 │  └──────────┘  └──────────┘  └──────────┘              │
 │                                                           │
 └─────────────────────────────────────────────────────────┘
-                          ↕
+                          
 ┌─────────────────────────────────────────────────────────┐
 │                    STORAGE LAYER                         │
 ├─────────────────────────────────────────────────────────┤
@@ -274,7 +274,7 @@ app/page.tsx (Main Router)
 │  └──────────┘  └──────────┘                            │
 │                                                           │
 └─────────────────────────────────────────────────────────┘
-                          ↕
+                          
 ┌─────────────────────────────────────────────────────────┐
 │                    BACKEND REFERENCE                     │
 ├─────────────────────────────────────────────────────────┤
@@ -326,33 +326,33 @@ app/page.tsx (Main Router)
 
 ---
 
-## Porting Strategy: Python → TypeScript
+## Porting Strategy: Python  TypeScript
 
 ```
 Python Module              TypeScript Port
 ─────────────────         ──────────────────
 
-ab_testing.py      →      lib/ab-testing.ts
+ab_testing.py            lib/ab-testing.ts
 ├── ExperimentConfig      ├── ExperimentConfig (interface)
 ├── ABTestingFramework    ├── ABTestingFramework (class)
 ├── Statistical tests     ├── Statistical tests (functions)
 └── Database storage     └── localStorage (via persistence.ts)
 
-experiment_tracking.py →  lib/experiment-tracking.ts
+experiment_tracking.py   lib/experiment-tracking.ts
 ├── ExperimentTracking    ├── ExperimentTracker (class)
 ├── Run management        ├── Run management (methods)
 └── Database storage     └── localStorage (via persistence.ts)
 
-demo_data_generator.py →  lib/demo-data-generator.ts
+demo_data_generator.py   lib/demo-data-generator.ts
 ├── DemoDataGenerator    ├── DemoDataGenerator (class)
 ├── Industry datasets    ├── Industry datasets (methods)
 └── Distribution logic   └── Distribution logic (same algorithms)
 ```
 
 **Key Changes**:
-- Python classes → TypeScript classes
-- SQLAlchemy → localStorage
-- Python types → TypeScript interfaces
+- Python classes  TypeScript classes
+- SQLAlchemy  localStorage
+- Python types  TypeScript interfaces
 - Same algorithms, different syntax
 
 ---
@@ -365,7 +365,7 @@ DemoDataGenerator.generateFinanceData()
         ├── Generate Transactions
         │   ├── Normal distribution (amounts)
         │   ├── Poisson distribution (counts)
-        │   └── Correlated features (income → spending)
+        │   └── Correlated features (income  spending)
         │
         ├── Generate Customers
         │   ├── Categorical (regions, categories)

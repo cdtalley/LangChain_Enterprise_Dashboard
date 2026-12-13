@@ -64,7 +64,7 @@ Enterprise GenAI orchestration platform: multi-agent AI, RAG, local LLM, MLOps. 
 
 **Libraries:** `lib/ab-testing.ts`, `experiment-tracking.ts`, `demo-data-generator.ts`, `persistence.ts`, `DataContext.tsx`, `TourContext.tsx`.
 
-**Flow:** Client-side data gen → Context state → localStorage → Recharts + Framer Motion.
+**Flow:** Client-side data gen  Context state  localStorage  Recharts + Framer Motion.
 
 ---
 

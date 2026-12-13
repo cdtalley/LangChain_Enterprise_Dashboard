@@ -1,4 +1,4 @@
-# 🔗 Integration Guide
+# Integration Guide
 
 ## AWS Integration
 
@@ -234,7 +234,7 @@ print(f"Predictions: {results['predictions']}")
 
 ```python
 """
-Complete workflow: Document → RAG → Model Serving → Monitoring
+Complete workflow: Document  RAG  Model Serving  Monitoring
 """
 
 from document_processing import AdvancedDocumentProcessor

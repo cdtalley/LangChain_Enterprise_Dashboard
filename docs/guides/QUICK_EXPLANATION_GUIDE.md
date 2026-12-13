@@ -14,7 +14,7 @@ One-page cheat sheet for explaining the project.
 
 **Architecture**
 - Two layers: Python backend modules + Next.js frontend
-- Core algorithms ported Python → TypeScript
+- Core algorithms ported Python  TypeScript
 - Separation of concerns: UI, logic, state, persistence
 
 **Technical depth**
@@ -55,9 +55,9 @@ config.py
 ├── agents.py, advanced_rag.py, ab_testing.py, experiment_tracking.py
 
 demo_data_generator.py
-├── Finance → Analytics, Monitoring
-├── E-commerce → Enterprise Demo
-└── Marketing → A/B Testing
+├── Finance  Analytics, Monitoring
+├── E-commerce  Enterprise Demo
+└── Marketing  A/B Testing
 
 database/models.py
 ├── ab_testing.py, experiment_tracking.py, model_registry.py

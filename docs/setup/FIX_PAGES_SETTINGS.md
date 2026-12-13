@@ -57,7 +57,7 @@ GitHub Pages is showing the README instead of your Next.js dashboard. This means
    - Any error messages?
 
 2. **Verify Settings:**
-   - Settings → Pages → Source = "GitHub Actions"
+   - Settings  Pages  Source = "GitHub Actions"
    - Not "main branch" or "/docs folder"
 
 3. **Wait 2-5 minutes:**
@@ -69,4 +69,4 @@ GitHub Pages is showing the README instead of your Next.js dashboard. This means
 
 ---
 
-**Most Important**: Make sure Settings → Pages → Source is set to **"GitHub Actions"**!
+**Most Important**: Make sure Settings  Pages  Source is set to **"GitHub Actions"**!

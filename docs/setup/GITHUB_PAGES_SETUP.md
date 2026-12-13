@@ -39,14 +39,14 @@
    https://cdtalley.github.io/LangChain_Enterprise_Dashboard/
    ```
 
-## 🔍 Verification Checklist
+## Verification Checklist
 
-- [ ] GitHub Pages enabled (Settings → Pages → Source: GitHub Actions)
+- [ ] GitHub Pages enabled (Settings  Pages  Source: GitHub Actions)
 - [ ] Workflow appears in Actions tab
 - [ ] Workflow completes successfully (green checkmark)
 - [ ] Dashboard loads at: https://cdtalley.github.io/LangChain_Enterprise_Dashboard/
 
-## 🐛 If Deployment Fails
+## If Deployment Fails
 
 1. **Check Actions Logs:**
    - Go to Actions tab
@@ -59,9 +59,9 @@
    - **"Workflow not found"**: Verify `.github/workflows/deploy-gh-pages.yml` exists
 
 3. **Manual Trigger:**
-   - Actions → "Deploy Next.js Dashboard to GitHub Pages" → "Run workflow"
+   - Actions  "Deploy Next.js Dashboard to GitHub Pages"  "Run workflow"
 
-## 📝 Next Steps After Deployment
+## Next Steps After Deployment
 
 Once deployed, the dashboard will automatically update on every push to `main` branch.
 
@@ -71,7 +71,7 @@ npm run build:gh-pages
 # Check the ./out directory for static files
 ```
 
-## 🔗 Quick Links
+## Quick Links
 
 - **Repository**: https://github.com/cdtalley/LangChain_Enterprise_Dashboard
 - **Pages Settings**: https://github.com/cdtalley/LangChain_Enterprise_Dashboard/settings/pages
@@ -80,4 +80,4 @@ npm run build:gh-pages
 
 ---
 
-**Status**: ⚠️ **Action Required** - Enable GitHub Pages in repository settings
+**Status**:  **Action Required** - Enable GitHub Pages in repository settings

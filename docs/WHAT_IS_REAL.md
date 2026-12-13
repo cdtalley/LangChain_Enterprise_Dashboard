@@ -8,7 +8,7 @@
 **Location**: `lib/ab-testing.ts`
 
 - **t-Test** (250–267): pooled std dev, t-statistic, p-value via normal CDF  
-- **Chi-square** (269–284): proportions for binary metrics, z-score → p-value  
+- **Chi-square** (269–284): proportions for binary metrics, z-score  p-value  
 - **Mann-Whitney U** (286–311): ranks, U statistic, p-value  
 - **Sample size calculator** (222–238): power, effect size  
 - **Normal CDF** (313–329): error-function approximation used in p-values  
@@ -20,12 +20,12 @@ All of the above use real formulas; p-values come from the data. Create an exper
 ### 2. Data generation  
 **Location**: `lib/demo-data-generator.ts`
 
-- **Box-Muller** (122–127): uniform → normal via `sqrt(-2*ln(u1))*cos(2π*u2)`  
+- **Box-Muller** (122–127): uniform  normal via `sqrt(-2*ln(u1))*cos(2π*u2)`  
 - **Log-normal** (129–131): `exp(normal(log(mean), std))`  
 - **Poisson** (133–142): count data, exponential decay  
-- **Correlated features**: e.g. income→spending, credit→fraud risk  
+- **Correlated features**: e.g. incomespending, creditfraud risk  
 
-Same seed ⇒ same output.
+Same seed  same output.
 
 ---
 
@@ -33,7 +33,7 @@ Same seed ⇒ same output.
 **Location**: `lib/persistence.ts`
 
 - get/set with `localStorage`; JSON serialize/parse. Data survives reloads and new sessions.  
-- DevTools → Application → Local Storage to inspect.
+- DevTools  Application  Local Storage to inspect.
 
 ---
 
@@ -109,7 +109,7 @@ const result = framework.analyzeExperiment(expId);
 console.log(result.pValue, result.isSignificant);
 ```
 
-**Data gen** – same seed ⇒ same data:
+**Data gen** – same seed  same data:
 
 ```javascript
 const gen1 = new DemoDataGenerator(42);
