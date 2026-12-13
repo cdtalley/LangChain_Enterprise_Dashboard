@@ -18,7 +18,7 @@ Documentation is grouped by purpose. Use this as the entry point.
 - [CODE_UNDERSTANDING_GUIDE.md](reference/CODE_UNDERSTANDING_GUIDE.md) — Code walkthrough
 - [ARCHITECTURE_DIAGRAM.md](reference/ARCHITECTURE_DIAGRAM.md) — Architecture diagrams
 - [ARCHITECTURE_EXPLANATION.md](reference/ARCHITECTURE_EXPLANATION.md) — Architecture detail
-- [MIGRATION_SUMMARY.md](reference/MIGRATION_SUMMARY.md) — Streamlit → Next.js
+- [MIGRATION_SUMMARY.md](reference/MIGRATION_SUMMARY.md) — Streamlit  Next.js
 - [PYTHON313_COMPATIBILITY.md](reference/PYTHON313_COMPATIBILITY.md) — Python 3.13 notes
 
 ### Project

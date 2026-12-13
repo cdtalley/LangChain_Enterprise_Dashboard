@@ -61,7 +61,7 @@ https://cdtalley.github.io/LangChain_Enterprise_Dashboard/
    - Check Actions tab: https://github.com/cdtalley/LangChain_Enterprise_Dashboard/actions
    - The workflow will run automatically on push to `main`
 
-## 🔄 Manual Deployment
+## Manual Deployment
 
 To deploy manually:
 
@@ -73,16 +73,16 @@ To deploy manually:
 2. **Trigger workflow manually:**
    - Go to Actions tab: https://github.com/cdtalley/LangChain_Enterprise_Dashboard/actions
    - Select "Deploy Next.js Dashboard to GitHub Pages"
-   - Click "Run workflow" → "Run workflow"
+   - Click "Run workflow"  "Run workflow"
 
-## 📝 Notes
+## Notes
 
 - The app uses client-side routing, so all navigation works correctly
 - All data is generated client-side (no backend required)
 - Static export ensures fast loading times
 - The `out` directory contains the static files (gitignored)
 
-## 🐛 Troubleshooting
+## Troubleshooting
 
 ### Build fails
 - Check Node.js version (should be 18+)
@@ -99,6 +99,6 @@ To deploy manually:
 - Check browser console for 404 errors
 - Ensure paths use the basePath prefix
 
-## 🔄 Updating the Deployment
+## Updating the Deployment
 
 Simply push changes to the `main` branch - the workflow will automatically rebuild and redeploy.

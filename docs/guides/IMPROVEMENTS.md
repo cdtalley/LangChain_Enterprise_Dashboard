@@ -12,31 +12,31 @@
 ### 2. **Clear User Flows Added**
 
 #### A/B Testing Page
-- Step-by-step guide: Calculate → Create → Start → Analyze → Review
+- Step-by-step guide: Calculate  Create  Start  Analyze  Review
 - Interactive buttons that guide users through the process
 - Templates auto-populate and demonstrate the flow
 - Clear explanation of sample size calculator
 
 #### RAG Page  
-- Guide: Review Documents → Choose Strategy → Try Examples → Review Results → Refine
+- Guide: Review Documents  Choose Strategy  Try Examples  Review Results  Refine
 - Explains semantic vs keyword vs hybrid search
 - Example queries demonstrate functionality
 - Shows how to interpret search results
 
 #### Multi-Agent Page
-- Guide: Choose Agent → Try Examples → Submit Query → Review Response → Explore Capabilities
+- Guide: Choose Agent  Try Examples  Submit Query  Review Response  Explore Capabilities
 - Explains auto-routing vs manual selection
 - Example queries show different agent behaviors
 - Clear explanation of agent specializations
 
 #### Experiment Tracking Page
-- Guide: Create Run → Set Parameters → Monitor Metrics → Compare Runs → Review History
+- Guide: Create Run  Set Parameters  Monitor Metrics  Compare Runs  Review History
 - Explains MLflow-like tracking system
 - Shows how to log parameters and metrics
 - Demonstrates run comparison
 
 #### Model Registry Page
-- Guide: View Models → Check Metrics → Compare → Register → Monitor
+- Guide: View Models  Check Metrics  Compare  Register  Monitor
 - Explains versioning and lifecycle management
 - Shows how to track production vs staging models
 
@@ -73,11 +73,11 @@
 ### User Flow Example (A/B Testing)
 1. User sees help guide (collapsed by default)
 2. Clicks to expand and see steps
-3. Clicks "Go to Calculator" → scrolls to calculator
-4. Clicks "Create Experiment" → opens form
-5. Clicks template → auto-creates experiment
-6. Clicks "Start Experiment" → begins data collection
-7. Clicks "Analyze Results" → shows statistical analysis
+3. Clicks "Go to Calculator"  scrolls to calculator
+4. Clicks "Create Experiment"  opens form
+5. Clicks template  auto-creates experiment
+6. Clicks "Start Experiment"  begins data collection
+7. Clicks "Analyze Results"  shows statistical analysis
 
 ## Benefits
 

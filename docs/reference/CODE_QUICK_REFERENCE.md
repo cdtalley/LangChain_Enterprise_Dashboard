@@ -8,25 +8,25 @@
 
 ```
 lib/
-├── persistence.ts          → localStorage abstraction
-├── ab-testing.ts          → A/B testing framework
-├── experiment-tracking.ts → MLflow-like tracking
-├── demo-data-generator.ts → Data generation
-├── DataContext.tsx        → Global state provider
-└── TourContext.tsx        → Interactive tour
+├── persistence.ts           localStorage abstraction
+├── ab-testing.ts           A/B testing framework
+├── experiment-tracking.ts  MLflow-like tracking
+├── demo-data-generator.ts  Data generation
+├── DataContext.tsx         Global state provider
+└── TourContext.tsx         Interactive tour
 
 components/
 ├── pages/
-│   ├── ABTestingPage.tsx  → A/B testing UI
-│   ├── ExperimentsPage.tsx → Experiment tracking UI
+│   ├── ABTestingPage.tsx   A/B testing UI
+│   ├── ExperimentsPage.tsx  Experiment tracking UI
 │   └── ... (16 more)
 └── shared/
-    ├── DataTable.tsx      → Reusable table
-    └── MetricCard.tsx     → Reusable metric display
+    ├── DataTable.tsx       Reusable table
+    └── MetricCard.tsx      Reusable metric display
 
 app/
-├── layout.tsx            → Root layout (wraps with providers)
-└── page.tsx              → Main router
+├── layout.tsx             Root layout (wraps with providers)
+└── page.tsx               Main router
 ```
 
 ---
@@ -118,62 +118,62 @@ class Manager {
 
 ---
 
-## 🔢 Key Functions
+## Key Functions
 
 ### A/B Testing
-- `createExperiment(config)` → Creates experiment, returns ID
-- `startExperiment(id)` → Changes status to RUNNING
-- `recordEvent(id, userId, value)` → Records user event
-- `analyzeExperiment(id)` → Runs statistical test, returns result
-- `calculateSampleSize()` → Power analysis
+- `createExperiment(config)`  Creates experiment, returns ID
+- `startExperiment(id)`  Changes status to RUNNING
+- `recordEvent(id, userId, value)`  Records user event
+- `analyzeExperiment(id)`  Runs statistical test, returns result
+- `calculateSampleSize()`  Power analysis
 
 ### Experiment Tracking
-- `startRun(name, expName, params)` → Creates run, returns ID
-- `logParameter(id, key, value)` → Logs hyperparameter
-- `logMetric(id, key, value, step?)` → Logs metric (with optional step)
-- `endRun(id, status)` → Ends run
+- `startRun(name, expName, params)`  Creates run, returns ID
+- `logParameter(id, key, value)`  Logs hyperparameter
+- `logMetric(id, key, value, step?)`  Logs metric (with optional step)
+- `endRun(id, status)`  Ends run
 
 ### Data Generation
-- `generateFinanceData(n)` → Returns FinanceRecord[]
-- `generateEcommerceData(n)` → Returns EcommerceRecord[]
-- `generateMarketingData(n)` → Returns MarketingRecord[]
-- `generateHRData(n)` → Returns HRRecord[]
-- `generateHealthcareData(n)` → Returns HealthcareRecord[]
+- `generateFinanceData(n)`  Returns FinanceRecord[]
+- `generateEcommerceData(n)`  Returns EcommerceRecord[]
+- `generateMarketingData(n)`  Returns MarketingRecord[]
+- `generateHRData(n)`  Returns HRRecord[]
+- `generateHealthcareData(n)`  Returns HealthcareRecord[]
 
 ### Persistence
-- `PersistenceManager.save(key, data)` → Saves to localStorage
-- `PersistenceManager.load<T>(key, default)` → Loads from localStorage
-- `PersistenceManager.remove(key)` → Removes from localStorage
+- `PersistenceManager.save(key, data)`  Saves to localStorage
+- `PersistenceManager.load<T>(key, default)`  Loads from localStorage
+- `PersistenceManager.remove(key)`  Removes from localStorage
 
 ---
 
-## 🧮 Statistical Tests
+## Statistical Tests
 
 ### t-Test (Continuous Metrics)
 ```typescript
 // When: Comparing means of two groups
 // Example: Revenue, latency, accuracy
-tTest(baselineValues, treatmentValues) → pValue
+tTest(baselineValues, treatmentValues)  pValue
 ```
 
 ### Chi-Square Test (Binary Metrics)
 ```typescript
 // When: Comparing proportions
 // Example: Conversion rate, click rate
-chiSquareTest(baselineValues, treatmentValues) → pValue
+chiSquareTest(baselineValues, treatmentValues)  pValue
 ```
 
 ### Mann-Whitney U (Non-Parametric)
 ```typescript
 // When: Data not normally distributed
 // Example: Counts, rankings
-mannWhitneyTest(group1, group2) → pValue
+mannWhitneyTest(group1, group2)  pValue
 ```
 
 ### Sample Size Calculation
 ```typescript
 // Formula: n = (z_alpha + z_beta)^2 * 2 * std^2 / effect_size^2
-calculateSampleSize(baselineMean, expectedLift) → n
+calculateSampleSize(baselineMean, expectedLift)  n
 ```
 
 ---
@@ -209,7 +209,7 @@ function MyComponent() {
 
 ### Creating and Saving
 ```typescript
-// Pattern: Create → Update state → Save happens automatically
+// Pattern: Create  Update state  Save happens automatically
 const id = framework.create(config);
 setItems(framework.getAll()); // Refresh local state
 // Framework saves to localStorage automatically
@@ -217,7 +217,7 @@ setItems(framework.getAll()); // Refresh local state
 
 ---
 
-## 🔍 Debugging Tips
+## Debugging Tips
 
 ### Check localStorage
 ```javascript
@@ -240,7 +240,7 @@ console.log(financeData.length, financeData[0]);
 
 ---
 
-## 📝 Type Definitions Quick Look
+## Type Definitions Quick Look
 
 ### Enums
 ```typescript
@@ -250,12 +250,12 @@ MetricType: CONTINUOUS | BINARY | COUNT
 
 ### Key Interfaces
 ```typescript
-ExperimentConfig    → Experiment settings
-ExperimentEvent     → Single user event
-ExperimentResult    → Analysis results
-ExperimentRun        → ML experiment run
-FinanceRecord       → Finance data row
-EcommerceRecord     → E-commerce data row
+ExperimentConfig     Experiment settings
+ExperimentEvent      Single user event
+ExperimentResult     Analysis results
+ExperimentRun         ML experiment run
+FinanceRecord        Finance data row
+EcommerceRecord      E-commerce data row
 ```
 
 ---
@@ -263,25 +263,25 @@ EcommerceRecord     → E-commerce data row
 ## Common Workflows
 
 ### Create A/B Test
-1. User fills form → `handleCreateExperiment()`
-2. `framework.createExperiment(config)` → returns ID
-3. `setExperiments(framework.getAllExperiments())` → refresh UI
-4. User clicks "Start" → `framework.startExperiment(id)`
-5. Events recorded → `framework.recordEvent(id, userId, value)`
-6. User clicks "Analyze" → `framework.analyzeExperiment(id)`
-7. Results shown → `experiment.result` displayed
+1. User fills form  `handleCreateExperiment()`
+2. `framework.createExperiment(config)`  returns ID
+3. `setExperiments(framework.getAllExperiments())`  refresh UI
+4. User clicks "Start"  `framework.startExperiment(id)`
+5. Events recorded  `framework.recordEvent(id, userId, value)`
+6. User clicks "Analyze"  `framework.analyzeExperiment(id)`
+7. Results shown  `experiment.result` displayed
 
 ### Track ML Experiment
-1. User clicks "Start Run" → `tracker.startRun(name, expName, params)`
-2. During training → `tracker.logMetric(runId, "accuracy", 0.95, step: 1)`
-3. User clicks "End Run" → `tracker.endRun(runId, "completed")`
-4. Results shown → `run.metrics` and `run.metricsHistory` displayed
+1. User clicks "Start Run"  `tracker.startRun(name, expName, params)`
+2. During training  `tracker.logMetric(runId, "accuracy", 0.95, step: 1)`
+3. User clicks "End Run"  `tracker.endRun(runId, "completed")`
+4. Results shown  `run.metrics` and `run.metricsHistory` displayed
 
 ### Generate Data
-1. App starts → `DataProvider` mounts
-2. `useEffect` runs → `generator.generateFinanceData(3000)`
-3. Data generated → `setFinanceData(records)`
-4. Context updates → All components using `useData()` get new data
+1. App starts  `DataProvider` mounts
+2. `useEffect` runs  `generator.generateFinanceData(3000)`
+3. Data generated  `setFinanceData(records)`
+4. Context updates  All components using `useData()` get new data
 
 ---
 

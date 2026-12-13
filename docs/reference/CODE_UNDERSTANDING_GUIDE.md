@@ -22,17 +22,17 @@ This guide walks through each module line-by-line to ensure you understand how e
 
 ```
 User clicks button
-    ↓
+    
 React Component (UI)
-    ↓
+    
 Business Logic (lib/*.ts)
-    ↓
+    
 Persistence Layer (persistence.ts)
-    ↓
+    
 localStorage (Browser)
-    ↓
+    
 DataContext (Global State)
-    ↓
+    
 All Components Update (Reactive)
 ```
 
@@ -44,7 +44,7 @@ All Components Update (Reactive)
 
 ---
 
-## 📦 Core Libraries (`lib/`)
+## Core Libraries (`lib/`)
 
 ### 1. `lib/persistence.ts` - Storage Abstraction Layer
 
@@ -101,7 +101,7 @@ const data = PersistenceManager.load<{ name: string }>("my_key", { name: "" });
 **Traffic Splitting**: Randomly assign users to groups
 - Uses consistent hashing (same user always gets same group)
 - `hashUserId()` converts user ID to 0-1 number
-- If hash < trafficSplit → treatment, else → baseline
+- If hash < trafficSplit  treatment, else  baseline
 
 **Statistical Tests**:
 - **t-test**: For continuous metrics (revenue, latency)
@@ -327,7 +327,7 @@ interface ExperimentRun {
 - **Uniform**: Equal probability (categories)
 
 **Correlated Features**: Features that depend on each other
-- Example: Income → Spending (high income = high spending)
+- Example: Income  Spending (high income = high spending)
 
 #### **Key Functions**
 
@@ -371,11 +371,11 @@ generateFinanceData(nRecords: number): FinanceRecord[] {
     const creditScore = this.randomNormal(700, 50); // Normal distribution
     const income = this.randomLognormal(50000, 0.3); // Log-normal (skewed)
     
-    // Correlate: Higher credit score → Lower fraud risk
+    // Correlate: Higher credit score  Lower fraud risk
     const fraudRisk = creditScore < 600 ? 0.15 : 0.02;
     const isFraud = this.random() < fraudRisk ? 1 : 0;
     
-    // Correlate: Higher income → Higher transaction amounts
+    // Correlate: Higher income  Higher transaction amounts
     const baseAmount = income * 0.1;
     const amount = baseAmount + this.randomNormal(0, baseAmount * 0.2);
     
@@ -460,7 +460,7 @@ function MyComponent() {
 
 ---
 
-## ⚛️ React Components
+## React Components
 
 ### 1. `app/page.tsx` - Main Router
 
@@ -492,9 +492,9 @@ export default function Home() {
 ```
 
 **How it works**:
-1. User clicks sidebar link → `setActivePath("/ab-testing")`
-2. `activePath` changes → React re-renders
-3. `ActiveComponent` changes → Different page shows
+1. User clicks sidebar link  `setActivePath("/ab-testing")`
+2. `activePath` changes  React re-renders
+3. `ActiveComponent` changes  Different page shows
 4. Framer Motion animates transition
 
 ---
@@ -612,28 +612,28 @@ const loadExample = (example) => {
 
 ---
 
-## 🔄 Data Flow Examples
+## Data Flow Examples
 
 ### Example 1: Creating an A/B Test
 
 ```
 1. User fills form in ABTestingPage.tsx
-   ↓
+   
 2. User clicks "Create Experiment"
-   ↓
+   
 3. handleCreateExperiment() called
-   ↓
+   
 4. framework.createExperiment(config)
    - Creates Experiment object
    - Saves to localStorage via PersistenceManager.save()
    - Updates framework.experiments Map
-   ↓
+   
 5. setExperiments(framework.getAllExperiments())
    - Updates React state
-   ↓
+   
 6. Component re-renders
    - Shows new experiment in list
-   ↓
+   
 7. Other tabs detect storage change
    - storage event fires
    - refreshExperiments() called
@@ -644,25 +644,25 @@ const loadExample = (example) => {
 
 ```
 1. App starts
-   ↓
+   
 2. DataProvider mounts
-   ↓
+   
 3. useEffect runs
    - Creates DemoDataGenerator
    - Calls generator.generateFinanceData(3000)
-   ↓
+   
 4. generateFinanceData() executes
    - Loops 3000 times
    - Each iteration:
      * Generates correlated features
      * Creates FinanceRecord object
      * Adds to array
-   ↓
+   
 5. setFinanceData(records)
    - Updates React state
-   ↓
+   
 6. DataContext.Provider value updates
-   ↓
+   
 7. All components using useData() re-render
    - They get new financeData
    - Display charts, tables, etc.
@@ -672,54 +672,54 @@ const loadExample = (example) => {
 
 ```
 1. User clicks "Analyze" button
-   ↓
+   
 2. handleAnalyze(expId) called
-   ↓
+   
 3. framework.analyzeExperiment(expId)
-   ↓
+   
 4. Gets experiment from Map
-   ↓
+   
 5. Splits events by variant
    - baselineEvents = events.filter(variant === "baseline")
    - treatmentEvents = events.filter(variant === "treatment")
-   ↓
+   
 6. Calculates means
    - baselineMean = mean(baselineValues)
    - treatmentMean = mean(treatmentValues)
-   ↓
+   
 7. Runs statistical test
-   - If CONTINUOUS → tTest()
-   - If BINARY → chiSquareTest()
-   - Else → mannWhitneyTest()
-   ↓
+   - If CONTINUOUS  tTest()
+   - If BINARY  chiSquareTest()
+   - Else  mannWhitneyTest()
+   
 8. Calculates p-value
-   ↓
+   
 9. Determines significance
    - isSignificant = pValue < 0.05
-   ↓
+   
 10. Calculates effect size
     - effectSize = treatmentMean - baselineMean
     - relativeLift = (effectSize / baselineMean) * 100
-    ↓
+    
 11. Generates recommendation
-    - If significant & positive → "Deploy treatment"
-    - If significant & negative → "Keep baseline"
-    - Else → "Continue experiment"
-    ↓
+    - If significant & positive  "Deploy treatment"
+    - If significant & negative  "Keep baseline"
+    - Else  "Continue experiment"
+    
 12. Creates ExperimentResult object
-    ↓
+    
 13. Saves to experiment.result
-    ↓
-14. PersistenceManager.save() → localStorage
-    ↓
+    
+14. PersistenceManager.save()  localStorage
+    
 15. Component state updates
-    ↓
+    
 16. UI shows results with charts
 ```
 
 ---
 
-## 🧮 Key Algorithms Explained
+## Key Algorithms Explained
 
 ### 1. Consistent Hashing (Traffic Splitting)
 
@@ -729,9 +729,9 @@ const loadExample = (example) => {
 
 ```typescript
 hashUserId("user-123")
-  → Hash function converts string to number
-  → Normalize to 0-1 range
-  → If < 0.5 → treatment, else → baseline
+   Hash function converts string to number
+   Normalize to 0-1 range
+   If < 0.5  treatment, else  baseline
 ```
 
 **Why it works**:
@@ -756,8 +756,8 @@ hashUserId("user-123")
 ```
 
 **Interpretation**:
-- p < 0.05 → Significant (only 5% chance it's random)
-- p >= 0.05 → Not significant (could be random)
+- p < 0.05  Significant (only 5% chance it's random)
+- p >= 0.05  Not significant (could be random)
 
 ### 3. Normal Distribution Generation (Box-Muller)
 
@@ -795,13 +795,13 @@ Where:
 ```
 
 **Interpretation**:
-- Larger effect size → Fewer samples needed
-- Smaller effect size → More samples needed
-- Higher power → More samples needed
+- Larger effect size  Fewer samples needed
+- Smaller effect size  More samples needed
+- Higher power  More samples needed
 
 ---
 
-## 🎓 Understanding Checklist
+## Understanding Checklist
 
 ### Core Concepts
 - [ ] Understand how React Context provides global state
@@ -835,13 +835,13 @@ Where:
 
 ---
 
-## 🔍 Code Reading Tips
+## Code Reading Tips
 
 1. **Start with the data structures** (interfaces)
    - Understand what data looks like before reading logic
 
 2. **Follow the flow**
-   - Start from user action → component → logic → storage
+   - Start from user action  component  logic  storage
 
 3. **Read comments**
    - They explain "why", not just "what"

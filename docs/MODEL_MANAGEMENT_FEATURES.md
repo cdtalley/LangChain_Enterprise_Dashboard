@@ -1,4 +1,4 @@
-# 🎯 Model Management & A/B Testing Features
+# Model Management & A/B Testing Features
 
 ## Overview
 
@@ -11,21 +11,21 @@ This project now showcases **advanced Python and MLOps capabilities** through a 
 
 ---
 
-## 📦 Model Registry System (`model_registry.py`)
+## Model Registry System (`model_registry.py`)
 
 ### Key Features:
 - **Model Versioning**: Track multiple versions of models with semantic versioning
-- **Lifecycle Management**: Development → Staging → Production → Archived
+- **Lifecycle Management**: Development  Staging  Production  Archived
 - **Metadata Tracking**: Performance metrics, hyperparameters, dependencies, tags
 - **Model Comparison**: Side-by-side comparison of model versions
 - **Performance History**: Track performance metrics over time
 
 ### Python Skills Demonstrated:
-- ✅ **Advanced OOP**: Dataclasses, Enums, Type hints
-- ✅ **Database Design**: SQLAlchemy ORM with proper relationships
-- ✅ **Serialization**: Model persistence with joblib/pickle
-- ✅ **Metadata Management**: JSON-based flexible metadata storage
-- ✅ **File System Operations**: Organized model storage structure
+- **Advanced OOP**: Dataclasses, Enums, Type hints
+- **Database Design**: SQLAlchemy ORM with proper relationships
+- **Serialization**: Model persistence with joblib/pickle
+- **Metadata Management**: JSON-based flexible metadata storage
+- **File System Operations**: Organized model storage structure
 
 ### Example Usage:
 ```python
@@ -50,7 +50,7 @@ comparison = registry.compare_models("sentiment-classifier", "1.0.0", "1.1.0")
 
 ---
 
-## 🧪 A/B Testing Framework (`ab_testing.py`)
+## A/B Testing Framework (`ab_testing.py`)
 
 ### Key Features:
 - **Statistical Testing**: t-test, chi-square, Mann-Whitney U test
@@ -60,11 +60,11 @@ comparison = registry.compare_models("sentiment-classifier", "1.0.0", "1.1.0")
 - **Effect Size Analysis**: Relative lift and absolute differences
 
 ### Python Skills Demonstrated:
-- ✅ **Statistical Analysis**: scipy.stats integration
-- ✅ **Hypothesis Testing**: Proper p-value interpretation
-- ✅ **Experiment Design**: Power analysis and sample size calculation
-- ✅ **Data Structures**: Efficient event tracking and aggregation
-- ✅ **Statistical Rigor**: Multiple test types for different metric types
+- **Statistical Analysis**: scipy.stats integration
+- **Hypothesis Testing**: Proper p-value interpretation
+- **Experiment Design**: Power analysis and sample size calculation
+- **Data Structures**: Efficient event tracking and aggregation
+- **Statistical Rigor**: Multiple test types for different metric types
 
 ### Statistical Tests Implemented:
 1. **Continuous Metrics**: Two-sample t-test
@@ -100,7 +100,7 @@ results = ab.analyze_experiment(exp_id)
 
 ---
 
-## 📝 Experiment Tracking (`experiment_tracking.py`)
+## Experiment Tracking (`experiment_tracking.py`)
 
 ### Key Features:
 - **Run Tracking**: Start/stop experiment runs with metadata
@@ -110,11 +110,11 @@ results = ab.analyze_experiment(exp_id)
 - **Run Comparison**: Compare multiple runs side-by-side
 
 ### Python Skills Demonstrated:
-- ✅ **MLflow-like API**: Familiar interface for ML practitioners
-- ✅ **Time-series Data**: Metric history tracking
-- ✅ **Artifact Management**: File system organization
-- ✅ **Data Analysis**: Pandas integration for run comparison
-- ✅ **Flexible Storage**: JSON-based flexible metadata
+- **MLflow-like API**: Familiar interface for ML practitioners
+- **Time-series Data**: Metric history tracking
+- **Artifact Management**: File system organization
+- **Data Analysis**: Pandas integration for run comparison
+- **Flexible Storage**: JSON-based flexible metadata
 
 ### Example Usage:
 ```python
@@ -138,7 +138,7 @@ comparison_df = tracking.compare_runs([run_id1, run_id2])
 
 ---
 
-## 🔍 Model Monitoring (`model_monitoring.py`)
+## Model Monitoring (`model_monitoring.py`)
 
 ### Key Features:
 - **Performance Tracking**: Real-time metric logging
@@ -148,11 +148,11 @@ comparison_df = tracking.compare_runs([run_id1, run_id2])
 - **Comprehensive Reports**: Multi-metric analysis
 
 ### Python Skills Demonstrated:
-- ✅ **Statistical Process Control**: Control charts and limits
-- ✅ **Drift Detection**: KS test, Population Stability Index (PSI)
-- ✅ **Time-series Analysis**: Trend detection with linear regression
-- ✅ **Anomaly Detection**: Multi-sigma rule implementation
-- ✅ **Data Analysis**: Comprehensive reporting with pandas
+- **Statistical Process Control**: Control charts and limits
+- **Drift Detection**: KS test, Population Stability Index (PSI)
+- **Time-series Analysis**: Trend detection with linear regression
+- **Anomaly Detection**: Multi-sigma rule implementation
+- **Data Analysis**: Comprehensive reporting with pandas
 
 ### Detection Methods:
 1. **Data Drift**: KS test + PSI for feature distribution changes
@@ -183,13 +183,13 @@ report = monitoring.generate_monitoring_report(
 
 ---
 
-## 🎨 Streamlit UI Integration
+## Streamlit UI Integration
 
 ### New Tabs Added:
-1. **📦 Model Registry**: Register, compare, and manage models
-2. **🧪 A/B Testing**: Create experiments, analyze results, calculate sample sizes
-3. **📝 Experiment Tracking**: Track training runs with parameters and metrics
-4. **🔍 Model Monitoring**: Monitor performance and detect drift
+1. ** Model Registry**: Register, compare, and manage models
+2. ** A/B Testing**: Create experiments, analyze results, calculate sample sizes
+3. ** Experiment Tracking**: Track training runs with parameters and metrics
+4. ** Model Monitoring**: Monitor performance and detect drift
 
 ### UI Features:
 - Interactive model registration forms
@@ -200,41 +200,41 @@ report = monitoring.generate_monitoring_report(
 
 ---
 
-## 💼 Skills Showcased for Hiring
+## Skills Showcased for Hiring
 
 ### **Python Expertise**:
-- ✅ Advanced OOP patterns (dataclasses, enums, type hints)
-- ✅ Database design with SQLAlchemy ORM
-- ✅ Statistical analysis with scipy
-- ✅ Data manipulation with pandas/numpy
-- ✅ File system operations and serialization
-- ✅ Clean, maintainable code structure
+- Advanced OOP patterns (dataclasses, enums, type hints)
+- Database design with SQLAlchemy ORM
+- Statistical analysis with scipy
+- Data manipulation with pandas/numpy
+- File system operations and serialization
+- Clean, maintainable code structure
 
 ### **MLOps Capabilities**:
-- ✅ Model versioning and lifecycle management
-- ✅ Experiment tracking and comparison
-- ✅ A/B testing with statistical rigor
-- ✅ Performance monitoring and alerting
-- ✅ Drift detection and anomaly detection
-- ✅ Production-ready monitoring systems
+- Model versioning and lifecycle management
+- Experiment tracking and comparison
+- A/B testing with statistical rigor
+- Performance monitoring and alerting
+- Drift detection and anomaly detection
+- Production-ready monitoring systems
 
 ### **Statistical Knowledge**:
-- ✅ Hypothesis testing (t-test, chi-square, Mann-Whitney)
-- ✅ Power analysis and sample size calculation
-- ✅ Effect size calculation and interpretation
-- ✅ Statistical process control
-- ✅ Drift detection methods (KS test, PSI)
+- Hypothesis testing (t-test, chi-square, Mann-Whitney)
+- Power analysis and sample size calculation
+- Effect size calculation and interpretation
+- Statistical process control
+- Drift detection methods (KS test, PSI)
 
 ### **Production Engineering**:
-- ✅ Database design and optimization
-- ✅ Efficient data structures
-- ✅ Error handling and logging
-- ✅ Scalable architecture
-- ✅ API design (FastAPI integration ready)
+- Database design and optimization
+- Efficient data structures
+- Error handling and logging
+- Scalable architecture
+- API design (FastAPI integration ready)
 
 ---
 
-## 🚀 How to Use
+## How to Use
 
 ### 1. Start Streamlit App:
 ```bash
@@ -249,14 +249,14 @@ streamlit run streamlit_app.py
 
 ### 3. Example Workflow:
 
-1. **Train a model** → Register in Model Registry
-2. **Create A/B test** → Compare baseline vs treatment
-3. **Track experiments** → Log parameters and metrics
-4. **Monitor production** → Detect drift and degradation
+1. **Train a model**  Register in Model Registry
+2. **Create A/B test**  Compare baseline vs treatment
+3. **Track experiments**  Log parameters and metrics
+4. **Monitor production**  Detect drift and degradation
 
 ---
 
-## 📊 Key Metrics Tracked
+## Key Metrics Tracked
 
 - **Model Performance**: Accuracy, precision, recall, F1
 - **Experiment Metrics**: Statistical significance, effect size, sample size
@@ -265,7 +265,7 @@ streamlit run streamlit_app.py
 
 ---
 
-## 🎯 Perfect For These Roles
+## Perfect For These Roles
 
 - **Senior Data Scientist**: Advanced Python + MLOps
 - **ML Engineer**: Model management and experimentation
@@ -274,7 +274,7 @@ streamlit run streamlit_app.py
 
 ---
 
-## 📈 Next Steps
+## Next Steps
 
 To further enhance:
 1. Add FastAPI endpoints for model serving

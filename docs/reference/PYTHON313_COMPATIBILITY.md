@@ -1,10 +1,10 @@
 # Python Version Requirements & Setup
 
-## ⚠️ Important: Use Python 3.12 (Recommended)
+## Important: Use Python 3.12 (Recommended)
 
 **This project requires Python 3.11 or 3.12. Python 3.13 is NOT supported** due to typing strictness issues with Pydantic, SQLAlchemy, and LangChain.
 
-## 🔧 Installation
+## Installation
 
 ### Check Your Python Version
 
@@ -77,7 +77,7 @@ pip install fastapi uvicorn pydantic
 pip install -r requirements.txt
 ```
 
-## ✅ Verification
+## Verification
 
 ```bash
 # Verify Python version
@@ -86,13 +86,13 @@ python --version  # Should be 3.11.x or 3.12.x
 venv312\Scripts\python.exe --version
 
 # Test imports
-python -c "from agents import MultiAgentSystem; print('✅ Success')"
+python -c "from agents import MultiAgentSystem; print(' Success')"
 
 # Run Streamlit app
 streamlit run streamlit_app.py
 ```
 
-## 🚀 Quick Start
+## Quick Start
 
 **Windows (using venv Python directly):**
 ```bash
@@ -105,7 +105,7 @@ venv312\Scripts\python.exe launch_app.py
 streamlit run streamlit_app.py
 ```
 
-## 🐛 Troubleshooting
+## Troubleshooting
 
 **PowerShell execution policy error:**
 ```powershell
@@ -122,7 +122,7 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 - Verify: `python --version` should show 3.12.x
 - Use: `venv312\Scripts\python.exe` on Windows
 
-## 📝 Notes
+## Notes
 
 - Python 3.13 has stricter typing that breaks compatibility with many libraries
 - Python 3.12 is the recommended version for this project

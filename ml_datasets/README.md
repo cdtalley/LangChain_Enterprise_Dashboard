@@ -1,38 +1,38 @@
-# 📚 Datasets Module
+# Datasets Module
 
 Production-ready dataset loaders and model training scripts for ML showcase.
 
 ## Available Datasets
 
-### 1. **Wine Quality** 🍷
+### 1. **Wine Quality** 
 - **Type**: Classification
 - **Samples**: ~1,600
 - **Features**: 11 physicochemical properties
 - **Task**: Predict wine quality (0-10 scale)
 - **Source**: UCI ML Repository
 
-### 2. **Breast Cancer Wisconsin** 🏥
+### 2. **Breast Cancer Wisconsin** 
 - **Type**: Binary Classification
 - **Samples**: ~570
 - **Features**: 30 cell nucleus measurements
 - **Task**: Diagnose breast cancer (malignant/benign)
 - **Source**: sklearn
 
-### 3. **Credit Card Fraud Detection** 💳
+### 3. **Credit Card Fraud Detection** 
 - **Type**: Binary Classification (Imbalanced)
 - **Samples**: ~10,000
 - **Features**: 7 transaction features
 - **Task**: Detect fraudulent transactions
 - **Source**: Synthetic (for demo)
 
-### 4. **California Housing Prices** 🏠
+### 4. **California Housing Prices** 
 - **Type**: Regression
 - **Samples**: ~20,000
 - **Features**: 8 housing characteristics
 - **Task**: Predict median house value
 - **Source**: sklearn
 
-### 5. **Contract Classification** 📄
+### 5. **Contract Classification** 
 - **Type**: Multi-class Classification
 - **Samples**: ~5,000
 - **Features**: 6 contract characteristics
@@ -81,15 +81,15 @@ Models are automatically registered in the model registry with:
 ## Integration with MLOps Platform
 
 All trained models integrate with:
-- ✅ Model Registry (versioning, lifecycle)
-- ✅ Model Serving (real-time inference)
-- ✅ A/B Testing (experiment framework)
-- ✅ Model Monitoring (performance tracking)
-- ✅ Experiment Tracking (MLflow-like)
+- Model Registry (versioning, lifecycle)
+- Model Serving (real-time inference)
+- A/B Testing (experiment framework)
+- Model Monitoring (performance tracking)
+- Experiment Tracking (MLflow-like)
 
 ## Showcase in Streamlit
 
-Use the "📚 Datasets & Models" tab in the Streamlit UI to:
+Use the " Datasets & Models" tab in the Streamlit UI to:
 - Browse available datasets
 - Load and explore datasets
 - Train models interactively
@@ -97,5 +97,5 @@ Use the "📚 Datasets & Models" tab in the Streamlit UI to:
 
 ---
 
-**Perfect for demonstrating end-to-end ML capabilities!** 🚀
+**Perfect for demonstrating end-to-end ML capabilities!** 
 

@@ -1,4 +1,4 @@
-# Migration Summary: Streamlit → Next.js
+# Migration Summary: Streamlit  Next.js
 
 ## Overview
 
