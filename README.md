@@ -1,5 +1,28 @@
 # LangChain Enterprise AI Workbench
 
+## In plain language
+
+This is a browser workbench for experiment tracking, a model registry, and A/B statistics. Those calculations run in the page. The agent, RAG, and fine-tuning screens are simulated: they do not call a model. The map of what is real is in [docs/WHAT_IS_REAL.md](docs/WHAT_IS_REAL.md).
+
+Who it is for: reviewers looking at Drake Talley's front-end work on evaluation screens.
+
+How it works:
+
+1. Next.js stores experiment state in the browser.
+2. The A/B helper records events and computes a mean and a p-value.
+3. Simulated agent and RAG screens show layout only.
+
+Quickstart from a clean clone:
+
+```bash
+npm ci
+npm test
+npm run dev
+```
+
+Open `http://localhost:3000`. Limits: no live LLM, and figures on the simulated screens are not measurements.
+
+
 Front-end workbench for GenAI and MLOps workflows (Next.js 14, TypeScript). The experimentation core is real: A/B testing statistics, experiment tracking, a model registry and persistence all run client-side. The agent, RAG and fine-tuning screens are interface prototypes over simulated responses. [docs/WHAT_IS_REAL.md](docs/WHAT_IS_REAL.md) maps every module to real or simulated.
 
 ![Next.js](https://img.shields.io/badge/Next.js-14.2-black)
