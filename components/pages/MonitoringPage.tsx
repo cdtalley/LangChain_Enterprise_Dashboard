@@ -34,33 +34,29 @@ export default function MonitoringPage() {
     <div className="space-y-6" data-tour="monitoring">
       <div>
         <h1 className="text-4xl font-bold text-gray-900 mb-2">🔍 Model Monitoring</h1>
-        <p className="text-gray-600">Performance tracking, drift detection, and anomaly detection</p>
+        <p className="text-gray-600">Rates from seeded demo data; charts below are illustrative layouts</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         <MetricCard
-          title="Model Accuracy"
-          value="99.2%"
+          title="Finance rows"
+          value={financeData.length.toLocaleString()}
           icon={TrendingUp}
           gradient="from-green-500 to-emerald-500"
-          trend="up"
-          trendValue="+0.5%"
         />
         <MetricCard
-          title="Avg Latency"
-          value="1.2s"
+          title="Ecommerce rows"
+          value={ecommerceData.length.toLocaleString()}
           icon={Activity}
-          trend="down"
-          trendValue="-0.3s"
         />
         <MetricCard
-          title="Fraud Rate"
+          title="Fraud Rate (seed data)"
           value={`${fraudRate.toFixed(2)}%`}
           icon={AlertTriangle}
           gradient="from-orange-500 to-red-500"
         />
         <MetricCard
-          title="Return Rate"
+          title="Return Rate (seed data)"
           value={`${returnRate.toFixed(2)}%`}
           icon={Eye}
         />
@@ -68,7 +64,7 @@ export default function MonitoringPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="bg-white p-6 rounded-xl shadow-lg">
-          <h3 className="text-lg font-bold mb-4">Model Accuracy Over Time</h3>
+          <h3 className="text-lg font-bold mb-4">Illustrative accuracy series</h3>
           <ResponsiveContainer width="100%" height={300}>
             <AreaChart data={performanceData}>
               <CartesianGrid strokeDasharray="3 3" />
@@ -81,7 +77,7 @@ export default function MonitoringPage() {
         </div>
 
         <div className="bg-white p-6 rounded-xl shadow-lg">
-          <h3 className="text-lg font-bold mb-4">Latency Over Time</h3>
+          <h3 className="text-lg font-bold mb-4">Illustrative latency series</h3>
           <ResponsiveContainer width="100%" height={300}>
             <LineChart data={performanceData}>
               <CartesianGrid strokeDasharray="3 3" />
@@ -95,18 +91,18 @@ export default function MonitoringPage() {
       </div>
 
       <div className="bg-white p-6 rounded-xl shadow-lg">
-        <h3 className="text-lg font-bold mb-4">Alerts & Anomalies</h3>
+        <h3 className="text-lg font-bold mb-4">Alerts layout (prototype)</h3>
         <div className="space-y-2">
-          <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+          <div className="p-4 bg-slate-50 border border-slate-200 rounded-lg">
             <div className="flex items-center gap-2">
-              <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-              <span className="text-sm font-semibold">All systems operational</span>
+              <div className="w-2 h-2 bg-slate-400 rounded-full"></div>
+              <span className="text-sm font-semibold">No live alerting backend—this panel is UI only</span>
             </div>
           </div>
-          <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+          <div className="p-4 bg-slate-50 border border-slate-200 rounded-lg">
             <div className="flex items-center gap-2">
-              <div className="w-2 h-2 bg-yellow-500 rounded-full"></div>
-              <span className="text-sm font-semibold">Latency spike detected at 2:34 PM</span>
+              <div className="w-2 h-2 bg-slate-400 rounded-full"></div>
+              <span className="text-sm font-semibold">Wire a monitor/alert pipeline to populate real events</span>
             </div>
           </div>
         </div>

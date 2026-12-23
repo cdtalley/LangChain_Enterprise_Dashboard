@@ -2,101 +2,93 @@
 
 ## First impression
 
-When you boot the app:
+When you boot the app (`npm run dev` → `http://localhost:3000`):
 
 1. **Welcome page** with:
-   - Gradient hero section
-   - Real-time system metrics (99.9% uptime, 1.2s response time)
-   - Feature showcase
-   - Technology stack overview
+   - Hero describing the client-side workbench
+   - Snapshot counts (screens, datasets, generated rows, live LLM calls = 0)
+   - Feature cards labeled real vs simulated
+   - Executive summary over seeded datasets
 
 2. **Sidebar** with:
-   - System health indicators
-   - Real-time metrics
-   - Feature navigation
+   - Client-side / no live LLM status
+   - Feature navigation across 18 screens
 
 ### Top 5 features to demo (in order)
 
 #### 1. Welcome tab
-- **Show**: Hero section, system metrics, feature cards
-- **Say**: "Enterprise AI platform with MLOps across the lifecycle—data, training, registry, A/B testing, deployment."
+- **Show**: Hero, snapshot stats, feature cards
+- **Say**: "Browser workbench: real A/B stats and experiment tracking; agent/RAG/fine-tune screens are simulated."
 
-#### 2. Multi-Agent System
-- **Show**: Query e.g. "Research the latest trends in LLM fine-tuning"; routing; collaborative workflows
-- **Say**: "Multi-agent collaboration with specialized roles—Researcher, Coder, Analyst—and query routing that selects the appropriate agent."
+#### 2. A/B Testing
+- **Show**: Create an experiment, run analysis, inspect p-values
+- **Say**: "A/B helper records events and computes t-test / chi-square / Mann-Whitney p-values in the page."
 
-#### 3. Model Registry
-- **Show**: Register a model, versioning, performance metrics
-- **Say**: "Model registry with versioning, lifecycle management, and performance tracking."
+#### 3. Experiment Tracking
+- **Show**: Create a run, log parameters and metrics, reload to show persistence
+- **Say**: "Runs persist in localStorage with parameter and metric history."
 
-#### 4. Advanced RAG
-- **Show**: Upload a document (PDF/TXT), run a query, show hybrid search results
-- **Say**: "RAG with hybrid search (semantic + keyword) and configurable chunking."
+#### 4. Multi-Agent System
+- **Show**: Query routing UI for Researcher, Coder, Analyst
+- **Say**: "Layout and routing views only—agent text is simulated; no live LLM."
 
-#### 5. A/B Testing
-- **Show**: Create an experiment, significance testing, results dashboard
-- **Say**: "A/B testing with real statistical tests—significance, sample size, traffic splitting—for deployment decisions."
+#### 5. Advanced RAG
+- **Show**: Query UI and hybrid-search layout
+- **Say**: "RAG console is a prototype; results are simulated without embeddings or a vector store."
 
 ### Key talking points
 
+**What is real**
+- A/B statistics, experiment tracking, seeded data generator, localStorage persistence (see [WHAT_IS_REAL.md](WHAT_IS_REAL.md)).
+
+**What is simulated**
+- Multi-agent replies, RAG search results, fine-tuning / local LLM progress.
+
 **Architecture**
-- Connection pooling, health checks, error recovery, monitoring. Adapter pattern for PostgreSQL, MySQL, SQLite, MongoDB.
-- Docker-ready, Kubernetes-compatible, async, caching.
-
-**Code quality**
-- Type hints, error handling, test coverage. Adapter/factory patterns, context managers, logging, separation of concerns.
-
-**Technical depth**
-- Multi-agent, RAG, LoRA/QLoRA fine-tuning, routing. Model registry, A/B testing, experiment tracking, monitoring, deployment.
+- Next.js 14 front end; optional Python/Streamlit modules remain in the repo for a separate path.
 
 ### Demo flow (5 minutes)
 
-1. **Start** (30 sec): Welcome page, metrics
-2. **Multi-Agent** (1 min): Run a query, show routing, explain architecture
-3. **Model Registry** (1 min): Model management, versioning
-4. **RAG** (1 min): Upload document, query, show results
-5. **A/B Testing** (1 min): Create experiment, show statistical analysis
-6. **Wrap-up** (30 sec): Technology stack, scalability, production readiness
+1. **Start** (30 sec): Welcome page, real vs simulated framing
+2. **A/B Testing** (1.5 min): Create experiment, show statistical analysis
+3. **Experiments** (1 min): Create a run, show persistence after reload
+4. **Multi-Agent or RAG** (1.5 min): Show UI and state clearly that outputs are simulated
+5. **Wrap-up** (30 sec): Point to `docs/WHAT_IS_REAL.md`
 
-### Details to mention
+### Facts to mention (no invented SLAs)
 
-- **50+ features**: Platform covering the ML lifecycle
-- **Multi-database support**: Works with multiple backends
-- **Production monitoring**: Real-time metrics, health checks, alerting
-- **Security**: Code sandboxing, input validation, secure execution
-- **Testing**: Unit, integration, and end-to-end tests
-- **Deployment**: Docker; can run on AWS, GCP, Azure, on-premise
-
-### Metrics to highlight
-
-- 99.9% uptime
-- 1.2s response time
-- 3 specialized agents
-- 50+ features
-- Multi-database architecture
-- Zero linting errors
+- 18 console screens in the sidebar
+- 5 seeded datasets (finance, ecommerce, marketing, HR, healthcare)
+- ~11K generated rows on load
+- 0 live LLM calls in this front end
+- MIT license
 
 ### Closing
 
-*"This platform covers MLOps end-to-end: system design, clean code, and deployable components. Built for scalability and maintainability."*
+*"Client-side experimentation engine plus operator UI prototypes—honest about what runs in the browser versus what still needs a backend."*
 
 ---
 
 ## Quick start commands
 
 ```bash
-# Start the app
+npm ci
+npm test
+npm run dev
+# App: http://localhost:3000
+```
+
+Streamlit path (separate from the Next.js demo):
+
+```bash
 python boot_app_enhanced.py
-
-# Or use the standard launcher
-python start_app.py
-
-# Access at: http://localhost:8501
+# or: python start_app.py
+# typically http://localhost:8501
 ```
 
 ---
 
 ## Notes
 
-- Show that you understand the architecture, not just the UI
-- Emphasize production readiness and code quality
+- Prefer [WHAT_IS_REAL.md](WHAT_IS_REAL.md) when a reviewer asks what is implemented
+- Emphasize working statistics and persistence, not production SLAs

@@ -1,7 +1,5 @@
 # What's Real vs Simulated
 
-*Drake Talley*
-
 ## Fully Implemented
 
 ### 1. A/B testing – statistical tests  

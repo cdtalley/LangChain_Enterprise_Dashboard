@@ -5,88 +5,88 @@ import { Bot, Database, BarChart3, Zap, TestTube, FileText, Eye, GraduationCap, 
 
 const features = [
   {
-    icon: Bot,
-    title: "Multi-Agent AI System",
-    description: "Intelligent agent routing with specialized roles (Researcher, Coder, Analyst). Collaborative workflows with context sharing and task delegation.",
-    gradient: "from-purple-500 to-pink-500",
-    badge: "Advanced",
-  },
-  {
-    icon: Database,
-    title: "Advanced RAG Pipeline",
-    description: "Hybrid semantic + keyword search with vector embeddings, BM25 retrieval, and intelligent re-ranking. Supports private data sources.",
-    gradient: "from-blue-500 to-cyan-500",
-    badge: "Production",
-  },
-  {
-    icon: Cpu,
-    title: "Local LLM Support",
-    description: "Run LLaMA, Mistral, GPT4All locally for secure, cost-efficient inference. Switch between local and cloud models.",
-    gradient: "from-green-500 to-emerald-500",
-    badge: "Secure",
-  },
-  {
-    icon: GraduationCap,
-    title: "LLM Fine-Tuning",
-    description: "LoRA, QLoRA, and PEFT fine-tuning workflows. Production-ready model customization with parameter-efficient methods.",
-    gradient: "from-orange-500 to-red-500",
-    badge: "MLOps",
-  },
-  {
-    icon: BarChart3,
-    title: "Model Registry",
-    description: "Enterprise-grade versioning, lifecycle management, and model comparison. Track performance metrics and deployment history.",
-    gradient: "from-indigo-500 to-purple-500",
-    badge: "Enterprise",
-  },
-  {
     icon: TestTube,
     title: "A/B Testing Framework",
-    description: "Statistical significance testing with t-test, chi-square, Mann-Whitney. Sample size calculation and traffic splitting.",
+    description: "t-test, chi-square, and Mann-Whitney U with p-values from the data, plus sample-size and power helpers.",
     gradient: "from-pink-500 to-rose-500",
-    badge: "Analytics",
+    badge: "Real",
   },
   {
     icon: FileText,
     title: "Experiment Tracking",
-    description: "MLflow-like tracking system with parameter logging, metric history, and run comparison. Full experiment lifecycle management.",
+    description: "Create and update runs with parameter logging, metric history, and start/end times persisted in localStorage.",
     gradient: "from-teal-500 to-blue-500",
-    badge: "MLOps",
+    badge: "Real",
+  },
+  {
+    icon: BarChart3,
+    title: "Model Registry UI",
+    description: "Versioning and lifecycle views over seeded model rows. Register/compare flows are front-end prototypes.",
+    gradient: "from-indigo-500 to-purple-500",
+    badge: "UI",
+  },
+  {
+    icon: Bot,
+    title: "Multi-Agent Console",
+    description: "Routing and delegation layouts for Researcher, Coder, and Analyst roles. Agent replies are simulated.",
+    gradient: "from-purple-500 to-pink-500",
+    badge: "Simulated",
+  },
+  {
+    icon: Database,
+    title: "RAG Console",
+    description: "Hybrid search and metadata-filter views. Semantic results are simulated; no embeddings or vector store.",
+    gradient: "from-blue-500 to-cyan-500",
+    badge: "Simulated",
+  },
+  {
+    icon: GraduationCap,
+    title: "LLM Fine-Tuning Screens",
+    description: "LoRA, QLoRA, and PEFT workflow views. Training progress and inference do not run a model.",
+    gradient: "from-orange-500 to-red-500",
+    badge: "Simulated",
+  },
+  {
+    icon: Cpu,
+    title: "Local LLM Screens",
+    description: "UI for selecting local/cloud model paths. No local inference runtime is wired in this front end.",
+    gradient: "from-green-500 to-emerald-500",
+    badge: "Simulated",
   },
   {
     icon: Eye,
-    title: "Model Monitoring",
-    description: "Real-time performance tracking, drift detection, and anomaly alerts. Production monitoring with automated alerting.",
+    title: "Model Monitoring Views",
+    description: "Charts and rates derived from seeded demo data, plus illustrative time-series layouts for drift/latency.",
     gradient: "from-yellow-500 to-orange-500",
-    badge: "Monitoring",
+    badge: "Demo data",
+  },
+  {
+    icon: Zap,
+    title: "Analytics Dashboards",
+    description: "Recharts views over client-generated finance, ecommerce, marketing, HR, and healthcare datasets.",
+    gradient: "from-amber-500 to-yellow-500",
+    badge: "Real data gen",
   },
   {
     icon: Shield,
-    title: "Enterprise Security",
-    description: "Private data processing, secure model deployment, and access controls. GDPR-compliant architecture for sensitive data.",
+    title: "Client-side Persistence",
+    description: "localStorage save/load with keys for experiments and runs. Survives reload; no shared multi-user DB.",
     gradient: "from-slate-500 to-gray-600",
-    badge: "Security",
+    badge: "Real",
   },
   {
     icon: Network,
-    title: "Modular Architecture",
-    description: "Plug-and-play components for enterprise scalability. Microservices-ready with Docker deployment and Kubernetes support.",
+    title: "Modular Front End",
+    description: "Next.js App Router pages and shared components. Docker files exist for the Python Streamlit path.",
     gradient: "from-violet-500 to-purple-500",
     badge: "Architecture",
   },
   {
     icon: Layers,
-    title: "Full MLOps Stack",
-    description: "Complete pipeline from data ingestion to model deployment. Automated workflows with CI/CD integration.",
+    title: "MLOps Operator Layer",
+    description: "Sidebar coverage from datasets through experiments and registry—evaluation UI without a live training cluster.",
     gradient: "from-cyan-500 to-blue-500",
-    badge: "MLOps",
-  },
-  {
-    icon: Zap,
-    title: "Real-Time Analytics",
-    description: "Live dashboards with interactive visualizations. Real-time data processing and streaming analytics capabilities.",
-    gradient: "from-amber-500 to-yellow-500",
-    badge: "Analytics",
+    badge: "Workbench",
   },
 ];
 
@@ -99,10 +99,10 @@ export default function FeatureCards() {
         className="text-center mb-12"
       >
         <h2 className="text-4xl font-bold text-gray-900 mb-4">
-          Enterprise-Grade Capabilities
+          What you can explore
         </h2>
         <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-          Production-ready features designed for secure, scalable GenAI deployments
+          Real experimentation math and persistence in the browser; agent, RAG, and fine-tuning screens are simulated
         </p>
       </motion.div>
       
@@ -118,10 +118,8 @@ export default function FeatureCards() {
               whileHover={{ y: -6, scale: 1.02 }}
               className="group relative bg-white rounded-xl shadow-md border border-gray-200 p-6 hover:shadow-2xl transition-all duration-300 cursor-pointer overflow-hidden"
             >
-              {/* Gradient border on hover */}
               <div className={`absolute inset-0 bg-gradient-to-br ${feature.gradient} opacity-0 group-hover:opacity-5 transition-opacity duration-300 rounded-xl`}></div>
               
-              {/* Top accent line */}
               <div className={`absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r ${feature.gradient} transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300`}></div>
               
               <div className="relative z-10">

@@ -89,22 +89,22 @@ export default function Sidebar({ activePath, onNavigate }: SidebarProps) {
         <div className="bg-emerald-500/15 border border-emerald-400/30 rounded-xl p-3 text-center">
           <div className="flex items-center justify-center gap-2 mb-0.5">
             <div className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse" />
-            <span className="text-sm font-semibold text-emerald-200">System Operational</span>
+            <span className="text-sm font-semibold text-emerald-200">Client-side demo</span>
           </div>
-          <p className="text-xs text-slate-400">All Systems Ready</p>
+          <p className="text-xs text-slate-400">No live LLM backend</p>
         </div>
       </div>
 
       <div className="p-4 border-b border-white/5 bg-white/[0.03]">
-        <h3 className="text-[11px] font-semibold text-slate-400 uppercase mb-3 tracking-wider">Real-Time Metrics</h3>
+        <h3 className="text-[11px] font-semibold text-slate-400 uppercase mb-3 tracking-wider">Runtime</h3>
         <div className="grid grid-cols-2 gap-2">
           <div className="bg-white/5 rounded-lg p-2.5 border border-white/5">
-            <div className="text-[10px] text-slate-400 uppercase tracking-wider mb-0.5">Uptime</div>
-            <div className="text-sm font-bold text-emerald-400">99.9%</div>
+            <div className="text-[10px] text-slate-400 uppercase tracking-wider mb-0.5">Mode</div>
+            <div className="text-sm font-bold text-emerald-400">Browser</div>
           </div>
           <div className="bg-white/5 rounded-lg p-2.5 border border-white/5">
-            <div className="text-[10px] text-slate-400 uppercase tracking-wider mb-0.5">Response</div>
-            <div className="text-sm font-bold text-cyan-400">1.2s</div>
+            <div className="text-[10px] text-slate-400 uppercase tracking-wider mb-0.5">LLM calls</div>
+            <div className="text-sm font-bold text-cyan-400">None</div>
           </div>
         </div>
       </div>
