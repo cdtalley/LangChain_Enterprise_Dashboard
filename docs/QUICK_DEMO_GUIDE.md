@@ -30,7 +30,7 @@ When you boot the app (`npm run dev` → `http://localhost:3000`):
 
 #### 4. Multi-Agent System
 - **Show**: Query routing UI for Researcher, Coder, Analyst
-- **Say**: "Layout and routing views only—agent text is simulated; no live LLM."
+- **Say**: "Layout and routing views only: agent text is simulated; no live LLM."
 
 #### 5. Advanced RAG
 - **Show**: Query UI and hybrid-search layout
@@ -65,7 +65,7 @@ When you boot the app (`npm run dev` → `http://localhost:3000`):
 
 ### Closing
 
-*"Client-side experimentation engine plus operator UI prototypes—honest about what runs in the browser versus what still needs a backend."*
+*"Client-side experimentation engine plus operator UI prototypes: honest about what runs in the browser versus what still needs a backend."*
 
 ---
 

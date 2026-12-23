@@ -174,7 +174,7 @@ export default function FineTuningPage() {
     <div className="space-y-6" data-tour="fine-tuning">
       <div>
         <h1 className="text-4xl font-bold text-gray-900 mb-2">🎓 LLM Fine-Tuning</h1>
-        <p className="text-gray-600">LoRA, QLoRA, and PEFT workflow views—training is simulated in this front end</p>
+        <p className="text-gray-600">LoRA, QLoRA, and PEFT workflow views: training is simulated in this front end</p>
       </div>
 
       {/* Help Guide */}

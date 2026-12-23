@@ -1,6 +1,6 @@
 # LangChain Enterprise AI Workbench
 
-A browser workbench for GenAI and MLOps evaluation: experiment tracking and A/B testing statistics run in the page so you can compare model and prompt variants without a backend. Next.js stores experiment state in the browser; the A/B helper records events and computes means and p-values. The agent, RAG, and fine-tuning screens are simulated—they do not call a model. [docs/WHAT_IS_REAL.md](docs/WHAT_IS_REAL.md) maps every module to real or simulated.
+A browser workbench for GenAI and MLOps evaluation: experiment tracking and A/B testing statistics run in the page so you can compare model and prompt variants without a backend. Next.js stores experiment state in the browser; the A/B helper records events and computes means and p-values. The agent, RAG, and fine-tuning screens are simulated: they do not call a model. [docs/WHAT_IS_REAL.md](docs/WHAT_IS_REAL.md) maps every module to real or simulated.
 
 ![Next.js](https://img.shields.io/badge/Next.js-14.2-black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.3-blue)
@@ -18,13 +18,16 @@ A browser workbench for GenAI and MLOps evaluation: experiment tracking and A/B 
 - Seeded synthetic data generator (Box-Muller, log-normal, Poisson, correlated features): same seed, same output (`demo-data-generator.ts`)
 - localStorage persistence with cross-tab sync
 
+### Python model registry (real)
+- `model_registry.py` with SQLite store `model_registry.db`: register, load, list, and promote models across development, staging, production, and archived stages. Used by the Streamlit app and training scripts.
+
 ### Interface prototypes (simulated responses)
 - **Multi-agent console:** routing and delegation views for Researcher, Coder and Analyst agents
 - **RAG console:** hybrid search (semantic plus BM25) and metadata-filter views
 - **Local LLM and fine-tuning screens:** LoRA, QLoRA and PEFT workflow views
-- **Model registry:** versioning and lifecycle UI over seeded model rows (no registry module in `lib/`)
+- **Next.js Registry page (`/registry`):** seeded model rows for layout; not wired to `model_registry.py`
 
-Wiring these to a live backend (LLM calls, embeddings plus a vector store, GPU training) is the next layer; the list of what that requires is in `docs/WHAT_IS_REAL.md`.
+Wiring the Next.js prototypes to a live backend (LLM calls, embeddings plus a vector store, GPU training, or the Python registry API) is the next layer; the list of what that requires is in `docs/WHAT_IS_REAL.md`.
 
 ### Analytics
 - Recharts dashboards, data profiling and time series views

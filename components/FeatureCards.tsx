@@ -21,9 +21,9 @@ const features = [
   {
     icon: BarChart3,
     title: "Model Registry UI",
-    description: "Versioning and lifecycle views over seeded model rows. Register/compare flows are front-end prototypes.",
+    description: "Next.js page shows seeded model rows. Python model_registry.py handles real versioning and lifecycle stages; this page is not wired to it.",
     gradient: "from-indigo-500 to-purple-500",
-    badge: "UI",
+    badge: "UI + Python",
   },
   {
     icon: Bot,
@@ -84,7 +84,7 @@ const features = [
   {
     icon: Layers,
     title: "MLOps Operator Layer",
-    description: "Sidebar coverage from datasets through experiments and registry—evaluation UI without a live training cluster.",
+    description: "Sidebar coverage from datasets through experiments and registry: evaluation UI without a live training cluster.",
     gradient: "from-cyan-500 to-blue-500",
     badge: "Workbench",
   },

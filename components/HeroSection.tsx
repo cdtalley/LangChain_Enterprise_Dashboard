@@ -65,7 +65,7 @@ export default function HeroSection() {
             className="text-lg text-slate-400 mb-10 max-w-2xl mx-auto"
           >
             Real client-side A/B tests and experiment tracking. Agent, RAG, and fine-tuning
-            screens are simulated layouts—they do not call a model.
+            screens are simulated layouts: they do not call a model.
           </motion.p>
           
           <motion.div
