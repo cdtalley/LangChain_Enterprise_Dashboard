@@ -1,49 +1,56 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Activity, Zap, Database, TrendingUp } from "lucide-react";
+import { Activity, Database, Layers, FlaskConical } from "lucide-react";
 import { cn } from "@/lib/utils";
-
-const stats = [
-  {
-    label: "System Uptime",
-    value: "99.9%",
-    icon: Activity,
-    color: "from-emerald-500 to-teal-600",
-    trend: "+0.1%",
-    trendUp: true,
-  },
-  {
-    label: "Avg Response Time",
-    value: "1.2s",
-    icon: Zap,
-    color: "from-cyan-500 to-blue-600",
-    trend: "-0.3s",
-    trendUp: true,
-  },
-  {
-    label: "Data Processed",
-    value: "11K+",
-    icon: Database,
-    color: "from-violet-500 to-indigo-600",
-    trend: "+2.1K",
-    trendUp: true,
-  },
-  {
-    label: "Active Models",
-    value: "12",
-    icon: TrendingUp,
-    color: "from-amber-500 to-orange-600",
-    trend: "+3",
-    trendUp: true,
-  },
-];
+import { useData } from "@/lib/DataContext";
+import { navItems } from "@/components/Sidebar";
 
 export default function StatsGrid() {
+  const { financeData, ecommerceData, marketingData, hrData, healthcareData } = useData();
+
+  const totalRows =
+    financeData.length +
+    ecommerceData.length +
+    marketingData.length +
+    hrData.length +
+    healthcareData.length;
+
+  const stats = [
+    {
+      label: "Console screens",
+      value: String(navItems.length),
+      icon: Layers,
+      color: "from-emerald-500 to-teal-600",
+      detail: "Sidebar routes",
+    },
+    {
+      label: "Seeded datasets",
+      value: "5",
+      icon: Database,
+      color: "from-cyan-500 to-blue-600",
+      detail: "Finance through healthcare",
+    },
+    {
+      label: "Generated rows",
+      value: totalRows.toLocaleString(),
+      icon: Activity,
+      color: "from-violet-500 to-indigo-600",
+      detail: "From demo generator",
+    },
+    {
+      label: "Live LLM calls",
+      value: "0",
+      icon: FlaskConical,
+      color: "from-amber-500 to-orange-600",
+      detail: "Agent/RAG/fine-tune are simulated",
+    },
+  ];
+
   return (
     <div>
       <p className="text-xs font-medium text-[var(--muted)] uppercase tracking-wider mb-4">
-        Platform health
+        Workbench snapshot
       </p>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
       {stats.map((stat, index) => {
@@ -63,11 +70,8 @@ export default function StatsGrid() {
                 <div className={cn("w-11 h-11 rounded-xl bg-gradient-to-br flex items-center justify-center shadow-sm", stat.color)}>
                   <Icon className="w-5 h-5 text-white" />
                 </div>
-                <span className={cn(
-                  "text-xs font-semibold px-2 py-1 rounded-lg",
-                  stat.trendUp ? "text-emerald-600 bg-emerald-50" : "text-slate-500 bg-slate-100"
-                )}>
-                  {stat.trend}
+                <span className="text-xs font-semibold px-2 py-1 rounded-lg text-slate-500 bg-slate-100">
+                  {stat.detail}
                 </span>
               </div>
               <div className="text-2xl font-bold tracking-tight text-[var(--foreground)] mb-0.5">{stat.value}</div>

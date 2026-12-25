@@ -73,7 +73,7 @@ Enterprise GenAI orchestration platform: multi-agent AI, RAG, local LLM, MLOps. 
 - Local/private data and LLM path; access-control-ready structure
 - Modular components; Docker/Kubernetes-friendly
 - Error handling, persistence, cross-tab sync
-- Load &lt;2s, response &lt;1.2s, 10K+ rows per dataset
+- ~11K seeded rows across five datasets; client-side only (no live LLM)
 
 ---
 

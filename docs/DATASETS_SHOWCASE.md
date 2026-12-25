@@ -9,7 +9,7 @@ Added comprehensive dataset loaders and model training capabilities to showcase 
 ## What Was Added
 
 ### 1. **Dataset Loaders** (`datasets/loaders.py`)
-- 5 production-ready datasets
+- 5 seeded synthetic datasets
 - Automatic train/test splitting
 - Data validation and preprocessing
 - Error handling with fallbacks

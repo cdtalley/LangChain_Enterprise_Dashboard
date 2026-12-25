@@ -1,7 +1,5 @@
 # What's Real vs Simulated
 
-*Drake Talley*
-
 ## Fully Implemented
 
 ### 1. A/B testing – statistical tests  
@@ -51,6 +49,13 @@ React Context, real state updates, data generation on mount. `useData()` gives c
 
 ---
 
+### 6. Model registry (Python)  
+**Location**: `model_registry.py` (SQLite: `model_registry.db`)
+
+`ModelRegistryManager` registers, loads, lists, and promotes models with lifecycle stages (development, staging, production, archived). Used by `streamlit_app.py`, `retraining_pipeline.py`, and `ml_datasets/train_models.py`. This is separate from the Next.js Registry page.
+
+---
+
 ## Partially Simulated (UI / demo only)
 
 ### A/B testing – event source  
@@ -81,11 +86,19 @@ Search/semantic results are simulated. Real RAG would need embeddings + vector s
 
 ---
 
+### Next.js model registry page  
+**Location**: `components/pages/RegistryPage.tsx`
+
+Shows seeded model rows (version, status, accuracy) for layout. The Register button and table are not connected to `model_registry.py` / `model_registry.db`. Wiring that page to the Python registry (or an API in front of it) would make the UI drive the real store.
+
+---
+
 ## What would need a backend
 
 - Real ML training (GPU/server)  
 - Live LLM calls (API keys, backend)  
 - Vector DB + embeddings for RAG  
+- Next.js Registry page wired to `model_registry.py`  
 - Production event pipelines  
 - Shared DB instead of localStorage for multi-user  
 
